@@ -5,7 +5,7 @@
 // @description       Shows chat, comments, info and related videos in tabs beside the video, with screenshot and loop buttons.
 // @description:ko    채팅·댓글·정보·추천 영상을 영상 오른쪽에 탭으로 보여주고 스크린샷, 반복 재생 버튼을 추가합니다.
 // @icon        data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Crect x='5' y='8' width='14' height='16' rx='2' fill='%23ff4533'/%3E%3Crect x='21' y='8' width='6' height='16' rx='2' fill='%23fff'/%3E%3C/svg%3E
-// @version     2.1.0
+// @version     2.1.1
 // @include     *://*.youtube.com/**
 // @exclude     /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude     /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -93,10 +93,10 @@
     html[tyt-side=folded] ytd-watch-flexy[is-two-columns_]:not([fullscreen]) secondary-wrapper{left:auto;width:380px;visibility:hidden;opacity:0;pointer-events:none}
     html[tyt-mini] ytd-watch-flexy[theater][is-two-columns_]:not([fullscreen]) #player-full-bleed-container.ytd-watch-flexy{position:fixed;left:var(--tyt-mini-x);top:var(--tyt-mini-y);width:var(--tyt-mini-w);height:var(--tyt-mini-h);min-height:0;max-height:none;z-index:3;border-radius:12px;overflow:hidden}
     @property --tyt-bar-h{syntax:"<length>";inherits:true;initial-value:56px}
-    html[tyt-autohide] ytd-app[is-watch-page]{--tyt-bar-h:0px;transition:--tyt-bar-h .18s ease-out;--ytd-toolbar-height:var(--tyt-bar-h);--ytd-masthead-height:var(--tyt-bar-h)!important;--ytd-masthead-height-accounting-for-hidden:var(--tyt-bar-h)!important}
+    html[tyt-autohide] ytd-app[is-watch-page]{--tyt-bar-h:0px;transition:--tyt-bar-h .12s ease-out;--ytd-toolbar-height:var(--tyt-bar-h);--ytd-masthead-height:var(--tyt-bar-h)!important;--ytd-masthead-height-accounting-for-hidden:var(--tyt-bar-h)!important}
     html[tyt-autohide][tyt-bar] ytd-app[is-watch-page],html[tyt-autohide] ytd-app[is-watch-page]:has(#masthead-container :focus-visible){--tyt-bar-h:56px}
     html[tyt-autohide] ytd-app[is-watch-page] ytd-watch-flexy:not([fullscreen]){--ytd-watch-flexy-masthead-height:var(--tyt-bar-h)!important}
-    html[tyt-autohide] ytd-app[is-watch-page] #masthead-container.ytd-app{--ytd-toolbar-height:56px;transition:transform .18s ease-out;background:var(--tyt-c-bar)}
+    html[tyt-autohide] ytd-app[is-watch-page] #masthead-container.ytd-app{--ytd-toolbar-height:56px;transition:transform .12s ease-out;background:var(--tyt-c-bar)}
     html[tyt-autohide]:not([tyt-bar]) ytd-app[is-watch-page] #masthead-container.ytd-app:not(:has(:focus-visible)){transform:translateY(-100%)!important}
     ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]){--ytd-watch-flexy-max-player-width:calc((100vh - var(--ytd-toolbar-height,56px) - var(--tyt-top))*(var(--ytd-watch-flexy-width-ratio)/var(--ytd-watch-flexy-height-ratio)))!important}
     ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy{max-width:none}
@@ -1223,7 +1223,8 @@
             // the tabs reach into this zone too, and must stay clickable
             hide();
           } else if (!timer) {
-            timer = setTimeout(() => root.setAttribute("tyt-bar", ""), 150);
+            // just long enough to ignore a mouse shooting through to the browser tabs
+            timer = setTimeout(() => root.setAttribute("tyt-bar", ""), 30);
           }
         };
         document.addEventListener("mousemove", onMouse, { passive: true });
@@ -1283,7 +1284,7 @@
           window.addEventListener(type, release, { capture: true, passive: true });
       };
       keepShortOnResize();
-      // how long the user has been on Shorts today, all tabs together; stands still while the tab is hidden
+      // how long Shorts have played today, all tabs together; stands still while the video does or the tab is hidden
       const addShortsClock = () => {
         const box = document.createElement("div");
         box.id = "tyt-shorts-clock";
@@ -1304,7 +1305,9 @@
           const [day, saved] = (localStorage.getItem(KEY) || "").split("|");
           let total = day === today && +saved || 0;
           // a longer step means the timer was held back: hidden tab or sleeping computer
-          if (last && !document.hidden) {
+          const video = document.querySelector("#shorts-player video");
+          // readyState below 3: still loading
+          if (last && !document.hidden && video && !video.paused && video.readyState > 2) {
             total += Math.min(now - last, 2000);
             localStorage.setItem(KEY, today + "|" + Math.round(total));
           }
@@ -1315,7 +1318,7 @@
           box.textContent = options.shortsLabel.replace(/\[(.*)\]/, hours ? "$1" : "").replace("{h}", hours).replace("{m}", Math.floor(seconds / 60) % 60).replace("{s}", seconds % 60);
           if (!box.isConnected)
             document.querySelector("ytd-shorts")?.appendChild(box);
-        }, 1000);
+        }, 250);
       };
       if (options.shortsLabel)
         addShortsClock();
