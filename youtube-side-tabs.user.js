@@ -5,7 +5,7 @@
 // @description       Shows chat, comments, info and related videos in tabs beside the video, with screenshot and loop buttons.
 // @description:ko    채팅·댓글·정보·추천 영상을 영상 오른쪽에 탭으로 보여주고 스크린샷, 반복 재생 버튼을 추가합니다.
 // @icon        data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Crect x='5' y='8' width='14' height='16' rx='2' fill='%23ff4533'/%3E%3Crect x='21' y='8' width='6' height='16' rx='2' fill='%23fff'/%3E%3C/svg%3E
-// @version     2.1.1
+// @version     2.2.0
 // @include     *://*.youtube.com/**
 // @exclude     /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude     /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -54,7 +54,7 @@
   */
 
 
-  var css_248z$2 = "@keyframes relatedElementProvided{0%{background-position-x:3px}to{background-position-x:4px}}html[sidetabs-loaded=icp] #related.ytd-watch-flexy{animation:relatedElementProvided 1ms linear 0s 1 normal forwards}html[sidetabs-loaded=icp] #right-tabs #related.ytd-watch-flexy,html[sidetabs-loaded=icp] #right-tabs ytd-expander#expander,html[sidetabs-loaded=icp] [hidden] #related.ytd-watch-flexy,html[sidetabs-loaded=icp] [hidden] ytd-expander#expander,html[sidetabs-loaded=icp] ytd-comments ytd-expander#expander{animation:initial}#secondary.ytd-watch-flexy{position:relative}#secondary-inner.style-scope.ytd-watch-flexy{height:100%}ytd-watch-flexy #secondary{--tyt-secondary-mt:var(--ytd-margin-6x);--tyt-secondary-mb:var(--ytd-margin-6x);--tyt-secondary-mr:var(--ytd-margin-6x)}ytd-watch-flexy[reduced-top-margin] #secondary{--tyt-secondary-mt:var(--ytd-margin-3x);--tyt-secondary-mb:var(--ytd-margin-3x)}secondary-wrapper{border:0;box-sizing:border-box;contain:size style;flex-wrap:nowrap;height:100%;left:0;max-height:calc(100vh - var(--ytd-toolbar-height, 56px));padding:0;padding-bottom:var(--tyt-secondary-mb);padding-right:var(--tyt-secondary-mr);padding-top:var(--tyt-secondary-mt);position:absolute;right:0;top:0}#right-tabs,secondary-wrapper{display:flex;flex-direction:column;margin:0}#right-tabs{flex-grow:1;padding:0;position:relative}[tyt-tab=\"\"] #right-tabs{flex-grow:0}[tyt-tab=\"\"] #right-tabs .tab-content{border:0}#right-tabs .tab-content{flex-grow:1}ytd-watch-flexy[hide-default-text-inline-expander] #primary.style-scope.ytd-watch-flexy ytd-text-inline-expander{display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden{--comment-pre-load-sizing:90px;border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing)!important;left:2px;margin:0;overflow:hidden;padding:0;pointer-events:none!important;position:fixed!important;top:2px;visibility:collapse;width:var(--comment-pre-load-sizing)!important;z-index:-1}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections{border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections>#contents{border:0;contain:strict;display:flex!important;flex-direction:row;gap:60px;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents{--comment-pre-load-display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:last-child,ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:only-of-type{--comment-pre-load-display:block}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>*{display:var(--comment-pre-load-display)!important}#right-tabs #material-tabs{border:1px solid var(--ytd-searchbox-legacy-border-color);display:flex;overflow:hidden;padding:0;position:relative}[tyt-tab] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1)}[tyt-tab^=\"#\"] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) 0 0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs #material-tabs{outline:0}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>*{pointer-events:none}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>.font-size-right{display:none;pointer-events:auto}ytd-watch-flexy #right-tabs .tab-content{border:1px solid var(--ytd-searchbox-legacy-border-color);border-radius:0 0 var(--tyt-rounded-a1) var(--tyt-rounded-a1);border-top:0;box-sizing:border-box;display:block;display:flex;flex-direction:row;overflow:hidden;padding:0;position:relative;top:0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs .tab-content{height:100%}ytd-watch-flexy #right-tabs .tab-content-cld{--tab-content-padding:var(--ytd-margin-4x);box-sizing:border-box;contain:layout paint;display:block;overflow:auto;padding:var(--tab-content-padding);position:relative;width:100%}#right-tabs,.tab-content,.tab-content-cld{animation:none;transition:none}#right-tabs #emojis.ytd-commentbox{inset:auto 0 auto 0;width:auto}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld{contain:size style;height:100%;position:absolute;width:100%}ytd-watch-flexy #right-tabs .tab-content-cld.tab-content-hidden{contain:size layout paint style;display:none;width:100%}@supports (color:var(--sidetabs-tab-btn-define )){ytd-watch-flexy #right-tabs .tab-btn{background:var(--yt-spec-general-background-a)}html{--tyt-tab-btn-flex-grow:1;--tyt-tab-btn-flex-basis:0%;--tyt-tab-bar-color-1-def:#ff4533;--tyt-tab-bar-color-2-def:var(--yt-brand-light-red);--tyt-tab-bar-color-1:var(--main-color,var(--tyt-tab-bar-color-1-def));--tyt-tab-bar-color-2:var(--main-color,var(--tyt-tab-bar-color-2-def))}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{--tyt-tab-btn-color:var(--yt-spec-text-secondary);background-color:var(--ytd-searchbox-legacy-button-color);border:0;border-bottom:4px solid transparent;color:var(--tyt-tab-btn-color);cursor:pointer;display:inline-block;flex-basis:0%;flex-basis:var(--tyt-tab-btn-flex-basis);flex-grow:1;flex-grow:var(--tyt-tab-btn-flex-grow);flex-shrink:1;font-size:12px;font-weight:500;line-height:18px;overflow:hidden;padding:14px 8px 10px;position:relative;text-align:center;text-decoration:none;text-overflow:clip;text-transform:uppercase;text-transform:var(--yt-button-text-transform,inherit);transition:border .2s linear .1s;white-space:nowrap}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg{fill:var(--iron-icon-fill-color,currentcolor);stroke:var(--iron-icon-stroke-color,none);color:var(--yt-button-color,inherit);height:18px;margin-right:0;opacity:.5;padding-right:0;vertical-align:bottom}ytd-watch-flexy #right-tabs .tab-btn{--sidetabs-btn-txt-ml:8px}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]{--sidetabs-btn-txt-ml:0px}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg+span{margin-left:var(--sidetabs-btn-txt-ml)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content] svg{pointer-events:none}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-focus-color);border-bottom-color:var(--tyt-tab-bar-color-1);border-bottom:2px solid var(--tyt-tab-bar-color-2);font-weight:500;outline:0}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-hover-color)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{user-select:none!important}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].tab-btn-hidden{display:none}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"],ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]:hover{--tyt-tab-btn-color:var(--yt-spec-text-disabled)}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"] span#tyt-cm-count:empty{display:none}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{color:currentColor;display:inline-block;font-size:inherit;text-align:left;transform:scaleX(.8);width:4em}}@supports (color:var(--tyt-cm-count-define )){ytd-watch-flexy{--tyt-x-loading-content-letter-spacing:2px}html{--sidetabs-text-loading:\"Loading\";--sidetabs-text-fetching:\"Fetching\";--sidetabs-panel-loading:var(--sidetabs-text-loading)}html:lang(ja){--sidetabs-text-loading:\"読み込み中\";--sidetabs-text-fetching:\"フェッチ..\"}html:lang(ko){--sidetabs-text-loading:\"로딩..\";--sidetabs-text-fetching:\"가져오기..\"}html:lang(zh-Hant){--sidetabs-text-loading:\"載入中\";--sidetabs-text-fetching:\"擷取中\"}html:lang(zh-Hans){--sidetabs-text-loading:\"加载中\";--sidetabs-text-fetching:\"抓取中\"}html:lang(ru){--sidetabs-text-loading:\"Загрузка\";--sidetabs-text-fetching:\"Получение\"}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{content:var(--sidetabs-text-loading);letter-spacing:var(--tyt-x-loading-content-letter-spacing)}}@supports (color:var(--sidetabs-font-size-btn-define )){.font-size-right{align-content:space-evenly;bottom:0;display:inline-flex;flex-direction:column;justify-content:space-evenly;padding:4px 0;pointer-events:none;position:absolute;right:0;top:0;width:16px}html body ytd-watch-flexy.style-scope .font-size-btn{user-select:none!important}.font-size-btn{--tyt-font-size-btn-display:none;background-color:var(--yt-spec-badge-chip-background);box-sizing:border-box;color:var(--yt-spec-text-secondary);cursor:pointer;display:var(--tyt-font-size-btn-display,none);font-family:Menlo,Lucida Console,Monaco,Consolas,monospace;font-weight:900;height:12px;line-height:100%;margin:0;padding:0;pointer-events:all;position:relative;transform-origin:left top;transition:background-color 90ms linear,color 90ms linear;width:12px}.font-size-btn:hover{background-color:var(--yt-spec-text-primary);color:var(--yt-spec-general-background-a)}@supports (zoom:0.5){.tab-btn .font-size-btn{--tyt-font-size-btn-display:none}.tab-btn.active:hover .font-size-btn{--tyt-font-size-btn-display:inline-block}}}body ytd-watch-flexy:not([is-two-columns_]) #columns.ytd-watch-flexy{flex-direction:column}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy{box-sizing:border-box;display:block;width:100%}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper{contain:content;height:auto;padding-left:var(--ytd-margin-6x)}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper #right-tabs{overflow:auto}[tyt-chat=\"+\"]{--tyt-chat-grow:1}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]{display:flex;flex-direction:column;flex-grow:var(--tyt-chat-grow);flex-shrink:0}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]>#chat{flex-grow:var(--tyt-chat-grow)}ytd-watch-flexy[is-two-columns_]:not([theater]) #columns.style-scope.ytd-watch-flexy{min-height:calc(100vh - var(--ytd-toolbar-height, 56px))}ytd-watch-flexy[is-two-columns_]:not([full-bleed-player]) ytd-live-chat-frame#chat{height:auto!important;min-height:auto!important}ytd-watch-flexy[tyt-tab^=\"#\"]:not([is-two-columns_]):not([tyt-chat=\"+\"]) #right-tabs{min-height:var(--ytd-watch-flexy-chat-max-height)}body ytd-watch-flexy:not([is-two-columns_]) #chat.ytd-watch-flexy{margin-top:0}body ytd-watch-flexy:not([is-two-columns_]) ytd-watch-metadata.ytd-watch-flexy{margin-bottom:0}ytd-watch-metadata.ytd-watch-flexy ytd-metadata-row-container-renderer{display:none}#tab-info [show-expand-button] #expand-sizer.ytd-text-inline-expander{visibility:initial}#tab-info #collapse.button.ytd-text-inline-expander{display:none}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow{border:6px solid transparent;opacity:.65}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow:hover,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow:hover{opacity:1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#left-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;left:-20px;position:absolute;top:0;width:40px;z-index:-1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#right-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;position:absolute;right:-20px;top:0;width:40px;z-index:-1}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id][visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED]{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0;height:auto;max-height:none;min-height:auto}secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #body.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #content.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] ytd-transcript-renderer:not(:empty){flex-grow:1;height:auto;max-height:none;min-height:auto}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer{position:relative}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer>[panel-target-id]:only-child{contain:style size}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-list-renderer.ytd-transcript-search-panel-renderer{contain:strict;flex-grow:1}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer,secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer>.segment{contain:layout paint style}body ytd-watch-flexy[theater] #secondary.ytd-watch-flexy{margin-top:var(--ytd-margin-3x);padding-top:0}body ytd-watch-flexy[theater] secondary-wrapper{margin-top:0;padding-top:0}body ytd-watch-flexy[theater] #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}#tab-comments ytd-comments#comments [field-of-cm-count]{margin-top:0}#tab-info>ytd-expandable-video-description-body-renderer{margin-bottom:var(--ytd-margin-3x)}#tab-info [class]:last-child{margin-bottom:0;padding-bottom:0}#tab-info ytd-rich-metadata-row-renderer ytd-rich-metadata-renderer{max-width:none}ytd-watch-flexy[is-two-columns_] secondary-wrapper #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-3x)}ytd-watch-flexy[tyt-tab] tp-yt-paper-tooltip{contain:content;white-space:nowrap}ytd-watch-info-text tp-yt-paper-tooltip.style-scope.ytd-watch-info-text{margin-bottom:-300px;margin-top:-96px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata{font-size:1.2rem;line-height:1.8rem}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata yt-animated-rolling-number{font-size:inherit}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata #info-container.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-flexy[hide-default-text-inline-expander]{--tyt-bottom-watch-metadata-margin:6px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata>#description-inner.ytd-watch-metadata{margin:6px 12px}[hide-default-text-inline-expander] ytd-watch-metadata[title-headline-xs] h1.ytd-watch-metadata{font-size:1.8rem}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-merch-shelf-renderer{border:0;margin:0;padding:0}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-watch-metadata.ytd-watch-flexy{margin-bottom:6px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--horizontal .yt-video-attribute-view-model__link-container .yt-video-attribute-view-model__hero-section{flex-shrink:0}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model__overflow-menu{background:var(--yt-emoji-picker-category-background-color);border-radius:99px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-square.yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-height:128px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-width:128px}#tab-info ytd-reel-shelf-renderer #items.yt-horizontal-list-renderer ytd-reel-item-renderer.yt-horizontal-list-renderer{max-width:142px}ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #date-text.style-scope.ytd-watch-info-text,ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #view-count.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-info-text:not([detailed]) #info.ytd-watch-info-text a.yt-simple-endpoint.yt-formatted-string{pointer-events:none}body ytd-app>ytd-popup-container>tp-yt-iron-dropdown>#contentWrapper>[slot=dropdown-content]{backdrop-filter:none}#tab-info [tyt-clone-refresh-count]{overflow:visible!important}#tab-info #items.ytd-horizontal-card-list-renderer yt-video-attribute-view-model.ytd-horizontal-card-list-renderer{contain:layout}#tab-info #thumbnail-container.ytd-structured-description-channel-lockup-renderer,#tab-info ytd-media-lockup-renderer[is-compact] #thumbnail-container.ytd-media-lockup-renderer{flex-shrink:0}secondary-wrapper ytd-donation-unavailable-renderer{--ytd-margin-6x:var(--ytd-margin-2x);--ytd-margin-5x:var(--ytd-margin-2x);--ytd-margin-4x:var(--ytd-margin-2x);--ytd-margin-3x:var(--ytd-margin-2x)}[tyt-no-less-btn] #less{display:none}.tyt-metadata-hover-resized #analytics-button,.tyt-metadata-hover-resized #purchase-button,.tyt-metadata-hover-resized #sponsor-button,.tyt-metadata-hover-resized #subscribe-button{display:none!important}.tyt-metadata-hover #upload-info{flex-basis:100vw;flex-shrink:0;max-width:max-content;min-width:max-content}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #playlist-thumbnail.style-scope.ytd-structured-description-playlist-lockup-renderer{max-width:100%}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #lockup-container.ytd-structured-description-playlist-lockup-renderer{padding:1px}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #thumbnail.ytd-structured-description-playlist-lockup-renderer{outline:1px solid hsla(0,0%,50%,.5)}ytd-live-chat-frame#chat[collapsed] ytd-message-renderer~#show-hide-button.ytd-live-chat-frame>ytd-toggle-button-renderer.ytd-live-chat-frame{padding:0}.tyt-info-invisible{display:none}[tyt-playlist-expanded] secondary-wrapper>ytd-playlist-panel-renderer#playlist{flex-grow:1;flex-shrink:1;max-height:unset!important;overflow:auto}[tyt-playlist-expanded] secondary-wrapper>ytd-playlist-panel-renderer#playlist>#container{max-height:unset!important}secondary-wrapper ytd-playlist-panel-renderer{--ytd-margin-6x:var(--ytd-margin-3x)}ytd-watch-flexy[theater] ytd-playlist-panel-renderer[collapsible][collapsed] .header.ytd-playlist-panel-renderer{padding:6px 8px}ytd-watch-flexy[theater] #playlist.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}ytd-watch-flexy[theater] #right-tabs .tab-btn[tyt-tab-content]{border-bottom:0 solid transparent;padding:8px 4px 6px}ytd-watch-flexy{--tyt-bottom-watch-metadata-margin:12px}ytd-watch-flexy[rounded-info-panel],ytd-watch-flexy[rounded-player-large]{--tyt-rounded-a1:${VAL_ROUNDED_A1}px}#bottom-row.style-scope.ytd-watch-metadata .item.ytd-watch-metadata{margin-right:var(--tyt-bottom-watch-metadata-margin,12px);margin-top:var(--tyt-bottom-watch-metadata-margin,12px)}#cinematics{contain:layout style size}body[data-ytlstm-theater-mode] #secondary-inner[class]>secondary-wrapper[class]:not(#chat-container):not(#chat){display:flex!important}body[data-ytlstm-theater-mode] secondary-wrapper{all:unset;height:100vh}body[data-ytlstm-theater-mode] #right-tabs{display:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat=\"+\"]{--tyt-chat-grow:unset}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat-container.style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #columns.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary-inner.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat-container].style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] secondary-wrapper{pointer-events:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat[class]{pointer-events:auto}@supports (color:var(--tyt-fix-20251124 )){#below ytd-watch-metadata .ytTextCarouselItemViewModelImageType{height:16px;width:16px}#below ytd-watch-metadata yt-text-carousel-item-view-model{column-gap:6px}#below ytd-watch-metadata ytd-watch-info-text#ytd-watch-info-text{font-size:inherit;line-height:inherit}}";
+  var css_248z$2 = "@keyframes relatedElementProvided{0%{background-position-x:3px}to{background-position-x:4px}}html[sidetabs-loaded=icp] #related.ytd-watch-flexy{animation:relatedElementProvided 1ms linear 0s 1 normal forwards}html[sidetabs-loaded=icp] #right-tabs #related.ytd-watch-flexy,html[sidetabs-loaded=icp] #right-tabs ytd-expander#expander,html[sidetabs-loaded=icp] [hidden] #related.ytd-watch-flexy,html[sidetabs-loaded=icp] [hidden] ytd-expander#expander,html[sidetabs-loaded=icp] ytd-comments ytd-expander#expander{animation:initial}#secondary.ytd-watch-flexy{position:relative}#secondary-inner.style-scope.ytd-watch-flexy{height:100%}ytd-watch-flexy #secondary{--tyt-secondary-mt:var(--ytd-margin-6x);--tyt-secondary-mb:var(--ytd-margin-6x);--tyt-secondary-mr:var(--ytd-margin-6x)}ytd-watch-flexy[reduced-top-margin] #secondary{--tyt-secondary-mt:var(--ytd-margin-3x);--tyt-secondary-mb:var(--ytd-margin-3x)}secondary-wrapper{border:0;box-sizing:border-box;contain:size style;flex-wrap:nowrap;height:100%;left:0;max-height:calc(100vh - var(--ytd-toolbar-height, 56px));padding:0;padding-bottom:var(--tyt-secondary-mb);padding-right:var(--tyt-secondary-mr);padding-top:var(--tyt-secondary-mt);position:absolute;right:0;top:0}#right-tabs,secondary-wrapper{display:flex;flex-direction:column;margin:0}#right-tabs{flex-grow:1;padding:0;position:relative}[tyt-tab=\"\"] #right-tabs{flex-grow:0}[tyt-tab=\"\"] #right-tabs .tab-content{border:0}#right-tabs .tab-content{flex-grow:1}ytd-watch-flexy[hide-default-text-inline-expander] #primary.style-scope.ytd-watch-flexy ytd-text-inline-expander{display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden{--comment-pre-load-sizing:90px;border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing)!important;left:2px;margin:0;overflow:hidden;padding:0;pointer-events:none!important;position:fixed!important;top:2px;visibility:collapse;width:var(--comment-pre-load-sizing)!important;z-index:-1}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections{border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections>#contents{border:0;contain:strict;display:flex!important;flex-direction:row;gap:60px;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents{--comment-pre-load-display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:last-child,ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:only-of-type{--comment-pre-load-display:block}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>*{display:var(--comment-pre-load-display)!important}#right-tabs #material-tabs{border:1px solid var(--ytd-searchbox-legacy-border-color);display:flex;overflow:hidden;padding:0;position:relative}[tyt-tab] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1)}[tyt-tab^=\"#\"] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) 0 0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs #material-tabs{outline:0}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>*{pointer-events:none}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>.font-size-right{display:none;pointer-events:auto}ytd-watch-flexy #right-tabs .tab-content{border:1px solid var(--ytd-searchbox-legacy-border-color);border-radius:0 0 var(--tyt-rounded-a1) var(--tyt-rounded-a1);border-top:0;box-sizing:border-box;display:block;display:flex;flex-direction:row;overflow:hidden;padding:0;position:relative;top:0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs .tab-content{height:100%}ytd-watch-flexy #right-tabs .tab-content-cld{--tab-content-padding:var(--ytd-margin-4x);box-sizing:border-box;contain:layout paint;display:block;overflow:auto;padding:var(--tab-content-padding);position:relative;width:100%}#right-tabs,.tab-content,.tab-content-cld{animation:none;transition:none}#right-tabs #emojis.ytd-commentbox{inset:auto 0 auto 0;width:auto}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld{contain:size style;height:100%;position:absolute;width:100%}ytd-watch-flexy #right-tabs .tab-content-cld.tab-content-hidden{contain:size layout paint style;display:none;width:100%}@supports (color:var(--sidetabs-tab-btn-define )){ytd-watch-flexy #right-tabs .tab-btn{background:var(--yt-spec-general-background-a)}html{--tyt-tab-btn-flex-grow:1;--tyt-tab-btn-flex-basis:0%;--tyt-tab-bar-color-1-def:#ff4533;--tyt-tab-bar-color-2-def:var(--yt-brand-light-red);--tyt-tab-bar-color-1:var(--main-color,var(--tyt-tab-bar-color-1-def));--tyt-tab-bar-color-2:var(--main-color,var(--tyt-tab-bar-color-2-def))}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{--tyt-tab-btn-color:var(--yt-spec-text-secondary);background-color:var(--ytd-searchbox-legacy-button-color);border:0;border-bottom:4px solid transparent;color:var(--tyt-tab-btn-color);cursor:pointer;display:inline-block;flex-basis:0%;flex-basis:var(--tyt-tab-btn-flex-basis);flex-grow:1;flex-grow:var(--tyt-tab-btn-flex-grow);flex-shrink:1;font-size:12px;font-weight:500;line-height:18px;overflow:hidden;padding:14px 8px 10px;position:relative;text-align:center;text-decoration:none;text-overflow:clip;text-transform:uppercase;text-transform:var(--yt-button-text-transform,inherit);transition:border .2s linear .1s;white-space:nowrap}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg{fill:var(--iron-icon-fill-color,currentcolor);stroke:var(--iron-icon-stroke-color,none);color:var(--yt-button-color,inherit);height:18px;margin-right:0;opacity:.5;padding-right:0;vertical-align:bottom}ytd-watch-flexy #right-tabs .tab-btn{--sidetabs-btn-txt-ml:8px}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]{--sidetabs-btn-txt-ml:0px}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg+span{margin-left:var(--sidetabs-btn-txt-ml)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content] svg{pointer-events:none}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-focus-color);border-bottom-color:var(--tyt-tab-bar-color-1);border-bottom:2px solid var(--tyt-tab-bar-color-2);font-weight:500;outline:0}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-hover-color)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{user-select:none!important}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].tab-btn-hidden{display:none}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"],ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]:hover{--tyt-tab-btn-color:var(--yt-spec-text-disabled)}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"] span#tyt-cm-count:empty{display:none}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{color:currentColor;display:inline-block;font-size:inherit;text-align:left;transform:scaleX(.8);width:4em}}@supports (color:var(--tyt-cm-count-define )){ytd-watch-flexy{--tyt-x-loading-content-letter-spacing:2px}html{--sidetabs-text-loading:\"Loading\";--sidetabs-text-fetching:\"Fetching\";--sidetabs-panel-loading:var(--sidetabs-text-loading)}html:lang(ja){--sidetabs-text-loading:\"読み込み中\";--sidetabs-text-fetching:\"フェッチ..\"}html:lang(ko){--sidetabs-text-loading:\"로딩..\";--sidetabs-text-fetching:\"가져오기..\"}html:lang(zh-Hant){--sidetabs-text-loading:\"載入中\";--sidetabs-text-fetching:\"擷取中\"}html:lang(zh-Hans){--sidetabs-text-loading:\"加载中\";--sidetabs-text-fetching:\"抓取中\"}html:lang(ru){--sidetabs-text-loading:\"Загрузка\";--sidetabs-text-fetching:\"Получение\"}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{content:var(--sidetabs-text-loading);letter-spacing:var(--tyt-x-loading-content-letter-spacing)}}@supports (color:var(--sidetabs-font-size-btn-define )){.font-size-right{align-content:space-evenly;bottom:0;display:inline-flex;flex-direction:column;justify-content:space-evenly;padding:4px 0;pointer-events:none;position:absolute;right:0;top:0;width:16px}html body ytd-watch-flexy.style-scope .font-size-btn{user-select:none!important}.font-size-btn{--tyt-font-size-btn-display:none;background-color:var(--yt-spec-badge-chip-background);box-sizing:border-box;color:var(--yt-spec-text-secondary);cursor:pointer;display:var(--tyt-font-size-btn-display,none);font-family:Menlo,Lucida Console,Monaco,Consolas,monospace;font-weight:900;height:12px;line-height:100%;margin:0;padding:0;pointer-events:all;position:relative;transform-origin:left top;transition:background-color 90ms linear,color 90ms linear;width:12px}.font-size-btn:hover{background-color:var(--yt-spec-text-primary);color:var(--yt-spec-general-background-a)}@supports (zoom:0.5){.tab-btn .font-size-btn{--tyt-font-size-btn-display:none}.tab-btn.active:hover .font-size-btn{--tyt-font-size-btn-display:inline-block}}}body ytd-watch-flexy:not([is-two-columns_]) #columns.ytd-watch-flexy{flex-direction:column}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy{box-sizing:border-box;display:block;width:100%}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper{contain:content;height:auto;padding-left:var(--ytd-margin-6x)}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper #right-tabs{overflow:auto}[tyt-chat=\"+\"]{--tyt-chat-grow:1}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]{display:flex;flex-direction:column;flex-grow:var(--tyt-chat-grow);flex-shrink:0}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]>#chat{flex-grow:var(--tyt-chat-grow)}ytd-watch-flexy[is-two-columns_]:not([theater]) #columns.style-scope.ytd-watch-flexy{min-height:calc(100vh - var(--ytd-toolbar-height, 56px))}ytd-watch-flexy[is-two-columns_]:not([full-bleed-player]) ytd-live-chat-frame#chat{height:auto!important;min-height:auto!important}ytd-watch-flexy[tyt-tab^=\"#\"]:not([is-two-columns_]):not([tyt-chat=\"+\"]) #right-tabs{min-height:var(--ytd-watch-flexy-chat-max-height)}body ytd-watch-flexy:not([is-two-columns_]) #chat.ytd-watch-flexy{margin-top:0}body ytd-watch-flexy:not([is-two-columns_]) ytd-watch-metadata.ytd-watch-flexy{margin-bottom:0}ytd-watch-metadata.ytd-watch-flexy ytd-metadata-row-container-renderer{display:none}#tab-info [show-expand-button] #expand-sizer.ytd-text-inline-expander{visibility:initial}#tab-info #collapse.button.ytd-text-inline-expander{display:none}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow{border:6px solid transparent;opacity:.65}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow:hover,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow:hover{opacity:1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#left-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;left:-20px;position:absolute;top:0;width:40px;z-index:-1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#right-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;position:absolute;right:-20px;top:0;width:40px;z-index:-1}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id][visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED]{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0;height:auto;max-height:none;min-height:auto}secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #body.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #content.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] ytd-transcript-renderer:not(:empty){flex-grow:1;height:auto;max-height:none;min-height:auto}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer{position:relative}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer>[panel-target-id]:only-child{contain:style size}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-list-renderer.ytd-transcript-search-panel-renderer{contain:strict;flex-grow:1}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer,secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer>.segment{contain:layout paint style}body ytd-watch-flexy[theater] #secondary.ytd-watch-flexy{margin-top:var(--ytd-margin-3x);padding-top:0}body ytd-watch-flexy[theater] secondary-wrapper{margin-top:0;padding-top:0}body ytd-watch-flexy[theater] #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}#tab-comments ytd-comments#comments [field-of-cm-count]{margin-top:0}#tab-info>ytd-expandable-video-description-body-renderer{margin-bottom:var(--ytd-margin-3x)}#tab-info [class]:last-child{margin-bottom:0;padding-bottom:0}#tab-info ytd-rich-metadata-row-renderer ytd-rich-metadata-renderer{max-width:none}ytd-watch-flexy[is-two-columns_] secondary-wrapper #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-3x)}ytd-watch-flexy[tyt-tab] tp-yt-paper-tooltip{contain:content;white-space:nowrap}ytd-watch-info-text tp-yt-paper-tooltip.style-scope.ytd-watch-info-text{margin-bottom:-300px;margin-top:-96px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata{font-size:1.2rem;line-height:1.8rem}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata yt-animated-rolling-number{font-size:inherit}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata #info-container.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-flexy[hide-default-text-inline-expander]{--tyt-bottom-watch-metadata-margin:6px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata>#description-inner.ytd-watch-metadata{margin:6px 12px}[hide-default-text-inline-expander] ytd-watch-metadata[title-headline-xs] h1.ytd-watch-metadata{font-size:1.8rem}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-merch-shelf-renderer{border:0;margin:0;padding:0}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-watch-metadata.ytd-watch-flexy{margin-bottom:6px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--horizontal .yt-video-attribute-view-model__link-container .yt-video-attribute-view-model__hero-section{flex-shrink:0}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model__overflow-menu{background:var(--yt-emoji-picker-category-background-color);border-radius:99px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-square.yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-height:128px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-width:128px}#tab-info ytd-reel-shelf-renderer #items.yt-horizontal-list-renderer ytd-reel-item-renderer.yt-horizontal-list-renderer{max-width:142px}ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #date-text.style-scope.ytd-watch-info-text,ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #view-count.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-info-text:not([detailed]) #info.ytd-watch-info-text a.yt-simple-endpoint.yt-formatted-string{pointer-events:none}body ytd-app>ytd-popup-container>tp-yt-iron-dropdown>#contentWrapper>[slot=dropdown-content]{backdrop-filter:none}#tab-info [tyt-clone-refresh-count]{overflow:visible!important}#tab-info #items.ytd-horizontal-card-list-renderer yt-video-attribute-view-model.ytd-horizontal-card-list-renderer{contain:layout}#tab-info #thumbnail-container.ytd-structured-description-channel-lockup-renderer,#tab-info ytd-media-lockup-renderer[is-compact] #thumbnail-container.ytd-media-lockup-renderer{flex-shrink:0}secondary-wrapper ytd-donation-unavailable-renderer{--ytd-margin-6x:var(--ytd-margin-2x);--ytd-margin-5x:var(--ytd-margin-2x);--ytd-margin-4x:var(--ytd-margin-2x);--ytd-margin-3x:var(--ytd-margin-2x)}[tyt-no-less-btn] #less{display:none}.tyt-metadata-hover-resized #analytics-button,.tyt-metadata-hover-resized #purchase-button,.tyt-metadata-hover-resized #sponsor-button,.tyt-metadata-hover-resized #subscribe-button{display:none!important}.tyt-metadata-hover #upload-info{flex-basis:100vw;flex-shrink:0;max-width:max-content;min-width:max-content}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #playlist-thumbnail.style-scope.ytd-structured-description-playlist-lockup-renderer{max-width:100%}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #lockup-container.ytd-structured-description-playlist-lockup-renderer{padding:1px}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #thumbnail.ytd-structured-description-playlist-lockup-renderer{outline:1px solid hsla(0,0%,50%,.5)}ytd-live-chat-frame#chat[collapsed] ytd-message-renderer~#show-hide-button.ytd-live-chat-frame>ytd-toggle-button-renderer.ytd-live-chat-frame{padding:0}.tyt-info-invisible{display:none}[tyt-tab=\"#tab-list\"] secondary-wrapper>ytd-playlist-panel-renderer#playlist{flex-grow:1;flex-shrink:1;max-height:unset!important;overflow:auto}[tyt-tab=\"#tab-list\"] secondary-wrapper>ytd-playlist-panel-renderer#playlist>#container{max-height:unset!important}secondary-wrapper ytd-playlist-panel-renderer{--ytd-margin-6x:var(--ytd-margin-3x)}ytd-watch-flexy[theater] ytd-playlist-panel-renderer[collapsible][collapsed] .header.ytd-playlist-panel-renderer{padding:6px 8px}ytd-watch-flexy[theater] #playlist.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}ytd-watch-flexy[theater] #right-tabs .tab-btn[tyt-tab-content]{border-bottom:0 solid transparent;padding:8px 4px 6px}ytd-watch-flexy{--tyt-bottom-watch-metadata-margin:12px}ytd-watch-flexy[rounded-info-panel],ytd-watch-flexy[rounded-player-large]{--tyt-rounded-a1:${VAL_ROUNDED_A1}px}#bottom-row.style-scope.ytd-watch-metadata .item.ytd-watch-metadata{margin-right:var(--tyt-bottom-watch-metadata-margin,12px);margin-top:var(--tyt-bottom-watch-metadata-margin,12px)}#cinematics{contain:layout style size}body[data-ytlstm-theater-mode] #secondary-inner[class]>secondary-wrapper[class]:not(#chat-container):not(#chat){display:flex!important}body[data-ytlstm-theater-mode] secondary-wrapper{all:unset;height:100vh}body[data-ytlstm-theater-mode] #right-tabs{display:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat=\"+\"]{--tyt-chat-grow:unset}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat-container.style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #columns.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary-inner.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat-container].style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] secondary-wrapper{pointer-events:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat[class]{pointer-events:auto}@supports (color:var(--tyt-fix-20251124 )){#below ytd-watch-metadata .ytTextCarouselItemViewModelImageType{height:16px;width:16px}#below ytd-watch-metadata yt-text-carousel-item-view-model{column-gap:6px}#below ytd-watch-metadata ytd-watch-info-text#ytd-watch-info-text{font-size:inherit;line-height:inherit}}";
 
   var css_248z$1 = "[tyt-tab] #right-tabs #material-tabs,[tyt-tab^=\"#\"] #right-tabs #material-tabs{border-radius:12px 12px 0 0!important}ytd-watch-flexy #right-tabs .tab-content{border-radius:0 0 12px 12px!important}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld{scrollbar-color:rgba(0,0,0,.25) transparent;scrollbar-width:thin}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld::-webkit-scrollbar{width:4px}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld::-webkit-scrollbar-thumb{background-color:rgba(0,0,0,.25);border-radius:4px}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld::-webkit-scrollbar-track{background:transparent}";
 
@@ -68,6 +68,18 @@
     ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content="#tab-comments"]{--tyt-tab-btn-color:var(--tyt-c-off)}
     ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg{color:inherit;fill:currentColor;opacity:1}
     secondary-wrapper>#right-tabs{order:1}
+    /* playlist and extra panels: shown under the tab buttons while their tab is open, like the chat */
+    secondary-wrapper>:is(#playlist,#panels){order:2}
+    ytd-watch-flexy[is-two-columns_][tyt-tab]:not([tyt-tab="#tab-list"]):not([fullscreen]) secondary-wrapper>#playlist,ytd-watch-flexy[is-two-columns_][tyt-tab]:not([tyt-tab="#tab-etc"]):not([fullscreen]) secondary-wrapper>#panels{display:none!important}
+    ytd-watch-flexy[is-two-columns_]:is([tyt-tab="#tab-list"],[tyt-tab="#tab-etc"]) #right-tabs{flex-grow:0;margin-bottom:8px}
+    ytd-watch-flexy[is-two-columns_]:is([tyt-tab="#tab-list"],[tyt-tab="#tab-etc"]) #right-tabs .tab-content{border:0}
+    /* its X folded the list away; leaving the tab does that now */
+    ytd-watch-flexy[is-two-columns_]:not([fullscreen]) secondary-wrapper>#playlist #trailing-button{display:none}
+    /* too narrow for every label: only the open tab keeps its own */
+    #right-tabs>header{container:tyt-tabs/inline-size}
+    @container tyt-tabs (max-width:370px){ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(4 of :not(.tab-btn-hidden)))>.tab-btn[tyt-tab-content]{flex:1 1 44px;padding-inline:4px}ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(4 of :not(.tab-btn-hidden)))>.active.tab-btn[tyt-tab-content]{flex:2 1 96px}ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(4 of :not(.tab-btn-hidden)))>:not(.active)>svg+span{display:none}}
+    @container tyt-tabs (max-width:460px){ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(5 of :not(.tab-btn-hidden)))>.tab-btn[tyt-tab-content]{flex:1 1 44px;padding-inline:4px}ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(5 of :not(.tab-btn-hidden)))>.active.tab-btn[tyt-tab-content]{flex:2 1 96px}ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(5 of :not(.tab-btn-hidden)))>:not(.active)>svg+span{display:none}}
+    @container tyt-tabs (max-width:550px){ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(6 of :not(.tab-btn-hidden)))>.tab-btn[tyt-tab-content]{flex:1 1 44px;padding-inline:4px}ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(6 of :not(.tab-btn-hidden)))>.active.tab-btn[tyt-tab-content]{flex:2 1 96px}ytd-watch-flexy #right-tabs #material-tabs:has(>:nth-child(6 of :not(.tab-btn-hidden)))>:not(.active)>svg+span{display:none}}
     secondary-wrapper>:is([tyt-chat-container],#chat-container){order:2}
     [tyt-chat="+"] secondary-wrapper>#chat-container{display:flex;flex-direction:column;flex:1 0 auto}
     [tyt-chat="+"] #chat-container>#chat{flex-grow:1}
@@ -105,6 +117,13 @@
     html[tyt-fill]{--tyt-top:0px}
     html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) secondary-wrapper{padding-top:0}
     html[tyt-fill] ytd-watch-flexy[is-two-columns_][is-two-columns_]:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy{padding-left:0}
+    /* the video sits in the middle of the window's height; 100cqw is its width. The top bar slides into the empty space above it */
+    html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy{container-type:inline-size}
+    html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #primary-inner.ytd-watch-flexy{--tyt-above:max(0px,(100vh - 100cqw*var(--ytd-watch-flexy-height-ratio,9)/var(--ytd-watch-flexy-width-ratio,16))/2 - var(--ytd-toolbar-height,56px));padding-top:var(--tyt-above);background:linear-gradient(#000 0 0) top/100% var(--tyt-above) no-repeat}
+    /* nothing but black around the video: no dark grey page, no glow in the video's colours */
+    html[dark] ytd-app[is-watch-page]{--tyt-c-bar:#000;background:#000!important}
+    html[dark] ytd-app[is-watch-page] #background.ytd-masthead{background:#000!important}
+    ytd-watch-flexy :is(#cinematics-container,#cinematics-full-bleed-container){display:none!important}
     html:not([tyt-side=folded]) ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #secondary.ytd-watch-flexy{flex:1 0 auto}
     html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #below.ytd-watch-flexy{padding:0 16px}
     html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #ytd-player.ytd-watch-flexy{border-radius:0!important}
@@ -122,7 +141,7 @@
     /* the panel's left edge is the handle; a visible bar only when the panel is folded away */
     #tyt-side-resizer{display:none;position:absolute;top:0;bottom:0;left:-4px;width:10px;cursor:ew-resize;touch-action:none;z-index:602;outline:none}
     ytd-watch-flexy[is-two-columns_]:not([fullscreen]) #tyt-side-resizer{display:block}
-    html[tyt-side=folded] #tyt-side-resizer{top:calc(min(50%,50vh) - 28px);bottom:auto;height:56px;left:-14px;width:12px}
+    html[tyt-side=folded] #tyt-side-resizer{cursor:pointer;top:calc(min(50%,50vh) - 28px);bottom:auto;height:56px;left:-14px;width:12px}
     #tyt-side-resizer:after{content:"";display:none;position:absolute;left:4px;top:calc(min(50%,50vh) - 24px);width:4px;height:48px;border-radius:2px;background:var(--tyt-c-off)}
     #tyt-side-resizer:focus-visible:after{display:block;background:var(--tyt-c-active)}
     html[tyt-side=folded] #tyt-side-resizer:after{display:block;top:4px}
@@ -221,11 +240,12 @@
     </div>
     `.replace(/[\r\n]+/g, "");
         const str_tabs = [
-          `<a id="tyt-chat-tab" tyt-di="q9Kjc" tyt-tab-content="#tab-chat" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgChat)}<span></span>${str1}${str_fbtns}</a>`,
-          `<a id="tab-btn1" tyt-di="q9Kjc" tyt-tab-content="#tab-info" class="tab-btn${(hiddenTabsByUserCSS & 1) === 1 ? " tab-btn-hidden" : ""}">${sTabBtnInfo}${str1}${str_fbtns}</a>`,
           `<a id="tab-btn3" tyt-di="q9Kjc" tyt-tab-content="#tab-comments" class="tab-btn${(hiddenTabsByUserCSS & 2) === 2 ? " tab-btn-hidden" : ""}">${svgElm(16, 16, 120, 120, svgComments)}<span id="tyt-cm-count"></span>${str1}${str_fbtns}</a>`,
           `<a id="tab-btn4" tyt-di="q9Kjc" tyt-tab-content="#tab-videos" class="tab-btn${(hiddenTabsByUserCSS & 4) === 4 ? " tab-btn-hidden" : ""}">${sTabBtnVideos}${str1}${str_fbtns}</a>`,
-          `<a id="tab-btn5" tyt-di="q9Kjc" tyt-tab-content="#tab-list" class="tab-btn tab-btn-hidden">${sTabBtnPlayList}${str1}${str_fbtns}</a>`
+          `<a id="tab-btn1" tyt-di="q9Kjc" tyt-tab-content="#tab-info" class="tab-btn${(hiddenTabsByUserCSS & 1) === 1 ? " tab-btn-hidden" : ""}">${sTabBtnInfo}${str1}${str_fbtns}</a>`,
+          `<a id="tab-btn5" tyt-di="q9Kjc" tyt-tab-content="#tab-list" class="tab-btn tab-btn-hidden">${sTabBtnPlayList}${str1}${str_fbtns}</a>`,
+          `<a id="tyt-chat-tab" tyt-di="q9Kjc" tyt-tab-content="#tab-chat" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgChat)}<span></span>${str1}${str_fbtns}</a>`,
+          `<a id="tyt-etc-tab" tyt-di="q9Kjc" tyt-tab-content="#tab-etc" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgEtc)}<span></span>${str1}${str_fbtns}</a>`
         ].join("");
         let addHTML = `
         <div id="right-tabs">
@@ -240,6 +260,7 @@
                 <div id="tab-comments" class="tab-content-cld tab-content-hidden" tyt-hidden userscript-scrollbar-render></div>
                 <div id="tab-videos" class="tab-content-cld tab-content-hidden" tyt-hidden userscript-scrollbar-render></div>
                 <div id="tab-list" class="tab-content-cld tab-content-hidden" tyt-hidden userscript-scrollbar-render></div>
+                <div id="tab-etc" class="tab-content-cld tab-content-hidden" tyt-hidden userscript-scrollbar-render></div>
             </div>
         </div>
         `;
@@ -416,28 +437,10 @@
           }
           actions = null;
         }
-      }, ytBtnCloseEngagementPanels = function() {
-        const actions = [];
-        for (const panelElm of document.querySelectorAll(
-          `ytd-watch-flexy[tyt-tab] #panels.ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id][visibility]:not([hidden])`
-        )) {
-          if (panelElm.getAttribute("visibility") == "ENGAGEMENT_PANEL_VISIBILITY_EXPANDED" && !panelElm.closest("[hidden]")) {
-            actions.push({
-              panelId: panelElm.getAttribute000("target-id"),
-              toHide: true
-            });
-          }
-        }
-        ytBtnEgmPanelCore(actions);
       }, ytBtnOpenPlaylist = function() {
         const cnt = insp(elements.playlist);
         if (cnt && typeof cnt.collapsed === "boolean") {
           cnt.collapsed = false;
-        }
-      }, ytBtnClosePlaylist = function() {
-        const cnt = insp(elements.playlist);
-        if (cnt && typeof cnt.collapsed === "boolean") {
-          cnt.collapsed = true;
         }
       };
       let executionFinished = 0;
@@ -882,6 +885,7 @@
   90 0 1-.4 2.2l-1.9 6.7c-.2.5-.2 1.1-.4 1.8s-.2 1.3-.2 1.6c0 .9.2 1.6.6 1.9s1.1.5 2.1.5a6.1 6.1 90 0 0 1.5-.3 9 9 90 
   0 0 1.4-.4l-.6 2.2zm-3.8-35.2a1 1 0 010 8.6 1 1 0 010-8.6z"/>`.trim();
       const svgChat = `<path d="M2 2h16v12H9l-5 4v-4H2z"/>`.trim();
+      const svgEtc = `<path d="M2 8h4v4H2zm6 0h4v4H8zm6 0h4v4h-4z"/>`;
       const svgPlayList = `<path d="M0 3h12v2H0zm0 4h12v2H0zm0 4h8v2H0zm16 0V7h-2v4h-4v2h4v4h2v-4h4v-2z"/>`.trim();
       const svgDiag1 = `<svg stroke="currentColor" fill="none"><path d="M8 2h2v2M7 5l3-3m-6 8H2V8m0 2l3-3"/></svg>`;
       const svgDiag2 = `<svg stroke="currentColor" fill="none"><path d="M7 3v2h2M7 5l3-3M5 9V7H3m-1 3l3-3"/></svg>`;
@@ -991,29 +995,10 @@
       const aoPlayListAttrChangeFn = async (lockId) => {
         if (lockGet["aoPlayListAttrAsyncLock"] !== lockId)
           return;
-        const playlistElm = elements.playlist;
-        const ytdFlexyElm = elements.flexy;
-        let doAttributeChange = 0;
-        if (playlistElm && ytdFlexyElm) {
-          if (playlistElm.closest("[hidden]")) {
-            doAttributeChange = 2;
-          } else if (playlistElm.hasAttribute000("collapsed")) {
-            doAttributeChange = 2;
-          } else {
-            doAttributeChange = 1;
-          }
-        } else if (ytdFlexyElm) {
-          doAttributeChange = 2;
-        }
-        if (doAttributeChange === 1) {
-          if (ytdFlexyElm.getAttribute000("tyt-playlist-expanded") !== "") {
-            ytdFlexyElm.setAttribute111("tyt-playlist-expanded", "");
-          }
-        } else if (doAttributeChange === 2) {
-          if (ytdFlexyElm.hasAttribute000("tyt-playlist-expanded")) {
-            ytdFlexyElm.removeAttribute000("tyt-playlist-expanded");
-          }
-        }
+        updatePanelTabs();
+        // folded away inside its own tab it would leave the tab empty
+        if (elements.flexy?.getAttribute000("tyt-tab") === "#tab-list")
+          ytBtnOpenPlaylist();
       };
       const aoChat = new MutationObserver(() => {
         Promise.resolve(lockSet["aoChatAttrAsyncLock"]).then(aoChatAttrChangeFn).catch(console.warn);
@@ -1036,6 +1021,7 @@
           }
         }
         if (bfHidden) {
+          unhideForTabs();
           Promise.resolve(lockSet["removeKeepCommentsScrollerLock"]).then(removeKeepCommentsScroller).catch(console.warn);
         }
         if ((bfHidden || bfCommentDisabled) && ytdFlexyElm) {
@@ -1128,6 +1114,8 @@
         if (switchingTo) {
           lastTab = lastPanel = switchingTo;
         }
+        if (switchingTo === "#tab-list")
+          ytBtnOpenPlaylist();
         if (ytdFlexyElm.getAttribute000("tyt-chat") === "")
           ytdFlexyElm.removeAttribute000("tyt-chat");
         ytdFlexyElm.setAttribute111("tyt-tab", switchingTo);
@@ -1138,12 +1126,11 @@
       };
       // true from each new video until the user picks a tab or the default one has been shown
       let preferDefaultTab = true;
-      let tabClickedAt = -Infinity;
       const showDefaultTab = () => {
         const btn = document.querySelector(`[tyt-tab-content="#tab-${options.defaultTab}"]`);
         const flexy = elements.flexy;
-        // no tyt-tab yet: the tabs are still being set up; an open playlist keeps its place
-        if (!preferDefaultTab || !btn || btn.classList.contains("tab-btn-hidden") || !flexy?.hasAttribute000("tyt-tab") || flexy.hasAttribute000("tyt-playlist-expanded"))
+        // no tyt-tab yet: the tabs are still being set up
+        if (!preferDefaultTab || !btn || btn.classList.contains("tab-btn-hidden") || !flexy?.hasAttribute000("tyt-tab"))
           return;
         preferDefaultTab = false;
         switchToTab(btn);
@@ -1190,6 +1177,13 @@
             show(startWidth + startX - e.clientX);
         });
         bar.addEventListener("lostpointercapture", save);
+        // a click on the folded bar opens the panel at its smallest; a drag ends in a click too, but further away
+        bar.addEventListener("click", (e) => {
+          if (width !== 1 || Math.abs(e.clientX - startX) > 3)
+            return;
+          show(280);
+          save();
+        });
         bar.addEventListener("keydown", (e) => {
           const step = { ArrowLeft: 20, ArrowRight: -20 }[e.key];
           if (!step)
@@ -1386,6 +1380,98 @@
         if (btn)
           preferDefaultTab = false;
       };
+      let lastList = "";
+      let tabBeforeEtc = "";
+      // the playlist and YouTube's extra panels (transcript, chapters, ...) share the right column with the tabs, so each is a tab
+      // while it is there; in a one-column window YouTube puts them under the video instead
+      // YouTube's layout with the fixed side menu shows only one of comments, playlist and chat; here each has its own tab
+      const takenOver = /* @__PURE__ */ new WeakSet();
+      const unhideForTabs = () => {
+        const flexy = elements.flexy;
+        if (!flexy)
+          return;
+        const hasList = new URLSearchParams(location.search).has("list");
+        const together = flexy.hasAttribute000("show-fixed-side-menu");
+        for (const [elm, there] of [[elements.playlist, hasList], [elements.comments, flexy.hasAttribute000("response-has-comments")]]) {
+          if (!elm)
+            continue;
+          // YouTube does not notice the change, so from then on hiding it again is up to us too
+          if (together && there && elm.hasAttribute000("hidden"))
+            takenOver.add(elm);
+          if (takenOver.has(elm) && elm.hasAttribute000("hidden") === there)
+            elm.toggleAttribute("hidden", !there);
+        }
+      };
+      const updatePanelTabs = () => {
+        const flexy = elements.flexy;
+        if (!flexy || !document.querySelector("#tyt-etc-tab"))
+          return;
+        unhideForTabs();
+        const wide = flexy.hasAttribute000("is-two-columns_");
+        const playlist = elements.playlist;
+        const hasList = wide && !!playlist && playlist.isConnected && !playlist.closest("[hidden]");
+        const hasEtc = wide && flexy.hasAttribute000("tyt-egm-panel_");
+        document.querySelector("#tab-btn5").classList.toggle("tab-btn-hidden", !hasList);
+        document.querySelector("#tyt-etc-tab").classList.toggle("tab-btn-hidden", !hasEtc);
+        const tab = flexy.getAttribute000("tyt-tab");
+        for (const [name, there] of [["#tab-list", hasList], ["#tab-etc", hasEtc]]) {
+          if (there)
+            continue;
+          if (lastTab === name)
+            lastTab = "";
+          if (lastPanel === name)
+            lastPanel = "";
+          if (tab !== name)
+            continue;
+          const back = name === "#tab-etc" && document.querySelector(`[tyt-tab-content="${tabBeforeEtc}"]:not(.tab-btn-hidden)`);
+          // the list may only be gone for a moment: then its tab opens again
+          if (name === "#tab-list")
+            lastList = "";
+          if (back && back.id === "tyt-chat-tab")
+            showChat();
+          else if (back)
+            switchToTab(back);
+          else
+            openDefaultTab();
+        }
+        const list = new URLSearchParams(location.search).get("list");
+        if (hasList && list !== lastList) {
+          lastList = list;
+          preferDefaultTab = false;
+          switchToTab("#tab-list");
+        }
+      };
+      const showEtcTab = () => {
+        const flexy = elements.flexy;
+        const tab = flexy?.getAttribute000("tyt-tab");
+        if (!flexy || tab === null || tab === "#tab-etc" || !flexy.hasAttribute000("is-two-columns_"))
+          return;
+        tabBeforeEtc = tab || "#tab-chat";
+        preferDefaultTab = false;
+        switchToTab("#tab-etc");
+      };
+      // asked for again while it is open behind another tab: nothing changes on the panel, only this event tells
+      document.addEventListener("yt-action", (e) => {
+        if (e.detail?.actionName !== "yt-engagement-panel-visible-changed" || !navigator.userActivation?.isActive)
+          return;
+        setTimeout(() => {
+          if (document.querySelector('ytd-watch-flexy:not([hidden]) #panels>[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([hidden]):not([target-id="engagement-panel-ads"])'))
+            showEtcTab();
+        }, 200);
+      }, true);
+      const openTabForVideo = () => {
+        const list = new URLSearchParams(location.search).get("list");
+        const tab = elements.flexy.getAttribute000("tyt-tab") || "#tab-chat";
+        // the next video of the same playlist keeps the tab
+        if (list && list === lastList && document.querySelector(`[tyt-tab-content="${tab}"]:not(.tab-btn-hidden)`)) {
+          preferDefaultTab = false;
+          return;
+        }
+        if (!list)
+          lastList = "";
+        openDefaultTab();
+        updatePanelTabs();
+      };
       let tabAStatus = 0;
       const calculationFn = (r = 0, flag) => {
         const ytdFlexyElm = elements.flexy;
@@ -1416,20 +1502,10 @@
           if (!ytdFlexyElm.hasAttribute000("is-two-columns_"))
             r -= 16;
         }
-        if (flag & 32) {
-          r |= 32;
-          if (!ytdFlexyElm.hasAttribute000("tyt-egm-panel_"))
-            r -= 32;
-        }
         if (flag & 64) {
           r |= 64;
           if (!document.fullscreenElement)
             r -= 64;
-        }
-        if (flag & 128) {
-          r |= 128;
-          if (!ytdFlexyElm.hasAttribute000("tyt-playlist-expanded"))
-            r -= 128;
         }
         if (flag & 4096) {
           r |= 4096;
@@ -1712,7 +1788,8 @@
         let newVisiblePanels = [];
         let newHiddenPanels = [];
         let allVisiblePanels = [];
-        // an ad panel is not something the user opened: it must not fold the tabs or the chat
+        // an ad panel is not something the user opened: it gets the tab, but does not switch to it
+        const adPanel = document.querySelector('[tyt-egm-panel][target-id="engagement-panel-ads"][visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]:not([hidden])');
         for (const panelElm of document.querySelectorAll("[tyt-egm-panel][target-id][visibility]:not([target-id=\"engagement-panel-ads\"])")) {
           const visibility = panelElm.getAttribute000("visibility");
           if (visibility === "ENGAGEMENT_PANEL_VISIBILITY_HIDDEN" || panelElm.closest("[hidden]")) {
@@ -1744,11 +1821,14 @@
             ytBtnEgmPanelCore(actions);
           }
         }
-        if (allVisiblePanels.length >= 1) {
+        if (allVisiblePanels.length >= 1 || adPanel) {
           ytdFlexyElm.setAttribute111("tyt-egm-panel_", "");
         } else {
           ytdFlexyElm.removeAttribute000("tyt-egm-panel_");
         }
+        updatePanelTabs();
+        if (newVisiblePanels.length >= 1)
+          showEtcTab();
         newVisiblePanels.length = 0;
         newVisiblePanels = null;
         newHiddenPanels.length = 0;
@@ -2731,6 +2811,7 @@
             return;
           elements.comments = hostElement;
           aoComment.observe(hostElement, { attributes: true });
+          unhideForTabs();
           hostElement.setAttribute111("tyt-comments-area", "");
           const lockId = lockSet["rightTabReadyLock02"];
           await rightTabsProvidedPromise.then();
@@ -3433,7 +3514,12 @@
             inPageRearrange = false;
             rightTabs.querySelector("#material-tabs").addEventListener("click", eventMap["tabs-btn-click"], true);
             rightTabs.querySelector("#tyt-chat-tab span").textContent = options.chatLabel;
+            rightTabs.querySelector("#tyt-etc-tab span").textContent = options.etcLabel;
+            // a narrow panel shows some tabs as bare icons
+            for (const btn of rightTabs.querySelectorAll(".tab-btn"))
+              btn.title = btn.querySelector("span").textContent || options.commentsLabel;
             updateChatTab();
+            updatePanelTabs();
             addSideResizer();
             addMiniVideo();
             inPageRearrange = true;
@@ -3474,6 +3560,7 @@
           }
         },
         "aoFlexyFn": () => {
+          unhideForTabs();
           Promise.resolve(lockSet["refreshSecondaryInnerLock"]).then(eventMap["refreshSecondaryInner"]).catch(console.warn);
           Promise.resolve(lockSet["tabsStatusCorrectionLock"]).then(eventMap["tabsStatusCorrection"]).catch(console.warn);
           const videoId = getCurrentVideoId();
@@ -3507,7 +3594,7 @@
           if (!ytdFlexyElm)
             return;
           const p = tabAStatus;
-          const q = calculationFn(p, 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 4096);
+          const q = calculationFn(p, 1 | 2 | 4 | 8 | 16 | 64 | 4096);
           let resetForPanelDisappeared = false;
           if (p !== q) {
             let actioned = false;
@@ -3523,17 +3610,12 @@
               }
             }
             if (special) {
-            } else if ((p & 128) === 0 && (q & 128) === 128) {
-              lastPanel = "playlist";
             } else if ((p & 8) === 0 && (q & 8) === 8) {
               lastPanel = "chat";
             } else if (((p & 4) == 4 && (q & (4 | 8)) == (0 | 0) || (p & 8) == 8 && (q & (4 | 8)) === (0 | 0)) && lastPanel === "chat") {
               lastPanel = lastTab || "";
               resetForPanelDisappeared = true;
             } else if ((p & (4 | 8)) === 8 && (q & (4 | 8)) === 4 && lastPanel === "chat") {
-              lastPanel = lastTab || "";
-              resetForPanelDisappeared = true;
-            } else if ((p & 128) === 128 && (q & 128) === 0 && lastPanel === "playlist") {
               lastPanel = lastTab || "";
               resetForPanelDisappeared = true;
             }
@@ -3572,75 +3654,24 @@
             if ((p & 2) === 2 ^ (q & 2) === 2 && (q & 2) === 2) {
               bFixForResizedTab = true;
             }
-            // only a click may fold the playlist, not a tab opened by itself while an ad covers the list
-            if ((p & 2) === 0 && (q & 2) === 2 && (p & 128) === 128 && (q & 128) === 128 && performance.now() - tabClickedAt < 1000) {
-              lastPanel = lastTab || "";
-              ytBtnClosePlaylist();
-              actioned = true;
-            }
-            if ((p & (8 | 128)) === (0 | 128) && (q & (8 | 128)) === (8 | 128) && lastPanel === "chat") {
-              lastPanel = lastTab || "";
-              ytBtnClosePlaylist();
-              actioned = true;
-            }
-            if ((p & (2 | 128)) === (2 | 0) && (q & (2 | 128)) === (2 | 128) && lastPanel === "playlist") {
-              switchToTab(null);
-              actioned = true;
-            }
-            if ((p & (8 | 128)) === (8 | 0) && (q & (8 | 128)) === (8 | 128) && lastPanel === "playlist") {
-              lastPanel = lastTab || "";
-              ytBtnCollapseChat();
-              actioned = true;
-            }
             if ((q & 64) === 64) {
               actioned = false;
-            } else if ((p & 64) == 64 && (q & 64) === 0) {
-              if ((q & 32) === 32) {
-                ytBtnCloseEngagementPanels();
-              }
-            } else if ((p & (1 | 16 | 32)) === (0 | 16 | 0) && (q & (1 | 16 | 32)) === (0 | 16 | 32) && (q & (2 | 8)) > 0) {
-              if (q & 2) {
-                switchToTab(null);
-                actioned = true;
-              }
-              if (q & 8) {
-                ytBtnCollapseChat();
-                actioned = true;
-              }
-            } else if ((p & (1 | 16 | 8 | 2)) === (16 | 8) && (q & (1 | 16 | 8 | 2)) === 16 && (q & 128) === 0) {
+            } else if ((p & (1 | 2 | 8 | 16 | 64)) === (8 | 16) && (q & (1 | 2 | 8 | 16)) === 16) {
               if (lastTab)
                 switchToTab(lastTab);
               else
                 switchToTab(document.querySelector("#material-tabs .tab-btn:not(#tyt-chat-tab):not(.tab-btn-hidden)"));
               actioned = true;
-            } else if ((p & (8 | 32)) === (0 | 32) && (q & (8 | 32)) === (8 | 32)) {
-              ytBtnCloseEngagementPanels();
-              actioned = true;
-            } else if ((p & (2 | 32)) === (0 | 32) && (q & (2 | 32)) === (2 | 32)) {
-              ytBtnCloseEngagementPanels();
-              actioned = true;
-            }
-            if (!actioned && (q & 128) === 128) {
-              lastPanel = "playlist";
-              if ((q & 2) === 2) {
-                switchToTab(null);
-                actioned = true;
-              }
             }
             let shouldDoAutoFix = false;
-            if ((p & 2) === 2 && (q & (2 | 128)) === (0 | 128)) {
-            } else if ((p & 8) === 8 && (q & (8 | 128)) === (0 | 128)) {
-            } else if (!actioned && (p & (1 | 16)) === 16 && (q & (1 | 16 | 8 | 2 | 32 | 64)) === (16 | 0 | 0)) {
+            if (!actioned && (p & (1 | 16)) === 16 && (q & (1 | 2 | 8 | 16 | 64)) === 16) {
               shouldDoAutoFix = true;
-            } else if ((q & (1 | 2 | 4 | 8 | 16 | 32 | 64 | 128)) === (4 | 16)) {
+            } else if ((q & (1 | 2 | 4 | 8 | 16 | 64)) === (4 | 16)) {
               shouldDoAutoFix = true;
             }
             if (shouldDoAutoFix) {
               if (lastPanel === "chat") {
                 ytBtnExpandChat();
-                actioned = true;
-              } else if (lastPanel === "playlist") {
-                ytBtnOpenPlaylist();
                 actioned = true;
               } else if (lastTab) {
                 switchToTab(lastTab);
@@ -3658,6 +3689,7 @@
               Promise.resolve(lockSet["infoFixLock"]).then(infoFix).catch(console.warn);
               Promise.resolve(lockSet["removeKeepCommentsScrollerLock"]).then(removeKeepCommentsScroller).catch(console.warn);
               Promise.resolve(lockSet["layoutFixLock"]).then(layoutFix).catch(console.warn);
+              updatePanelTabs();
             }
           }
         },
@@ -3669,8 +3701,8 @@
             return;
           preferDefaultTab = true;
           updateChatTab();
-          if (elements.flexy?.hasAttribute000("tyt-tab") && !elements.flexy.hasAttribute000("tyt-playlist-expanded"))
-            openDefaultTab();
+          if (elements.flexy?.hasAttribute000("tyt-tab"))
+            openTabForVideo();
           const bodyRenderer = elements.infoExpanderRendererBack;
           const bodyRendererNew = elements.infoExpanderRendererFront;
           if (bodyRendererNew && bodyRenderer) {
@@ -3687,14 +3719,10 @@
             return;
           const kTab = document.querySelector("[tyt-tab]");
           const qTab = !kTab || kTab.getAttribute("tyt-tab") === "" ? checkElementExist("ytd-watch-flexy", "[hidden]") : null;
-          if (checkElementExist("ytd-playlist-panel-renderer#playlist", "[hidden], [collapsed]")) {
-            DEBUG_5085 && void 0;
-            switchToTab(null);
-          } else if (checkElementExist("ytd-live-chat-frame#chat", "[hidden], [collapsed]")) {
-            DEBUG_5085 && void 0;
-            openDefaultTab();
+          if (checkElementExist("ytd-live-chat-frame#chat", "[hidden], [collapsed]")) {
+            openTabForVideo();
           } else if (qTab) {
-            openDefaultTab();
+            openTabForVideo();
           } else {
             DEBUG_5085 && void 0;
           }
@@ -3708,7 +3736,6 @@
             evt.stopImmediatePropagation();
             const activeLink = target;
             preferDefaultTab = false;
-            tabClickedAt = performance.now();
             if (activeLink.id === "tyt-chat-tab")
               showChat();
             else
@@ -4045,6 +4072,7 @@
           "function_shorts_reset_hour": "Start today's Shorts time again from 0 at",
           "shorts_time": "Shorts today: [{h} h ]{m} min {s} s",
           "btn_chat": "Chat",
+          "tab_etc": "More",
           "reset_size": "Panel width",
           "btn_reset": "Reset",
           "reset_done": "Done"
@@ -4077,6 +4105,7 @@
           "function_shorts_reset_hour": "오늘 쇼츠 본 시간을 0으로 되돌릴 시각",
           "shorts_time": "오늘 쇼츠 [{h}시간 ]{m}분 {s}초",
           "btn_chat": "채팅",
+          "tab_etc": "기타",
           "reset_size": "스크립트 창 너비",
           "btn_reset": "너비 초기화",
           "reset_done": "초기화됨"
@@ -4583,7 +4612,7 @@
         shortsResetHour: "function_shorts_reset_hour"
       };
       const choices = {
-        defaultTab: ["comments", "info", "videos"],
+        defaultTab: ["comments", "videos", "info"],
         shortsResetHour: Array.from({ length: 24 }, (_, hour) => String(hour))
       };
       const content = Object.keys(names).map((key) => row(key, choices[key] ? `<select id="${key}">${choices[key].map((value) => `<option value="${value}"></option>`).join("")}</select>` : `<input type="checkbox" id="${key}" /><label class="toggle" for="${key}"></label>`)).join("") + row("resetSize", `<button type="button" id="resetSize"></button>`);
@@ -4696,7 +4725,7 @@
       }
     }
     const sourceURL = "debug://youtube-side-tabs/execution.js";
-    const textContent = `(${executionScript})("${communicationKey}", ${JSON.stringify({ miniPlayer: isOpenMiniPlayer, autoHideBar: isAutoHideBar, defaultTab, chatLabel: LangueUtil.getLanguage().content.btn_chat, shortsLabel: isShortsClock && LangueUtil.getLanguage().content.shorts_time, shortsResetHour })});${"\n\n"}//# sourceURL=${sourceURL}${"\n"}`;
+    const textContent = `(${executionScript})("${communicationKey}", ${JSON.stringify({ miniPlayer: isOpenMiniPlayer, autoHideBar: isAutoHideBar, defaultTab, chatLabel: LangueUtil.getLanguage().content.btn_chat, etcLabel: LangueUtil.getLanguage().content.tab_etc, commentsLabel: LangueUtil.getLanguage().content.tab_comments, shortsLabel: isShortsClock && LangueUtil.getLanguage().content.shorts_time, shortsResetHour })});${"\n\n"}//# sourceURL=${sourceURL}${"\n"}`;
     document.documentElement.toggleAttribute("tyt-fill", isFillVideo);
     document.documentElement.toggleAttribute("tyt-dock", isDockRight);
     GM_addElement(document.head || document.documentElement, "script", { textContent });
