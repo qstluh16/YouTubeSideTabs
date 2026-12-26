@@ -5,7 +5,7 @@
 // @description       Shows chat, comments, info and related videos in tabs beside the video, with screenshot and loop buttons.
 // @description:ko    채팅·댓글·정보·추천 영상을 영상 오른쪽에 탭으로 보여주고 스크린샷, 반복 재생 버튼을 추가합니다.
 // @icon        data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Crect x='5' y='8' width='14' height='16' rx='2' fill='%23ff4533'/%3E%3Crect x='21' y='8' width='6' height='16' rx='2' fill='%23fff'/%3E%3C/svg%3E
-// @version     2.0.0
+// @version     2.1.0
 // @include     *://*.youtube.com/**
 // @exclude     /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude     /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -155,6 +155,7 @@
         isFillVideo: true,
         isDockRight: true,
         isShortsClock: true,
+        shortsResetHour: "6",
         defaultTab: "comments"
       };
     },
@@ -1282,25 +1283,36 @@
           window.addEventListener(type, release, { capture: true, passive: true });
       };
       keepShortOnResize();
-      // how long the user has been on Shorts without leaving; stands still while the tab is hidden
+      // how long the user has been on Shorts today, all tabs together; stands still while the tab is hidden
       const addShortsClock = () => {
         const box = document.createElement("div");
         box.id = "tyt-shorts-clock";
-        let total = 0;
+        const KEY = "tyt-shorts-today";
         let last = 0;
         setInterval(() => {
           const now = performance.now();
           if (!location.pathname.startsWith("/shorts/")) {
-            total = last = 0;
+            last = 0;
             box.remove();
             return;
           }
+          // saved as "day|milliseconds"; read every time because another tab may have added to it
+          // the day starts at the chosen hour, so a night that goes on past midnight stays one day
+          const date = new Date();
+          date.setHours(date.getHours() - options.shortsResetHour);
+          const today = date.toDateString();
+          const [day, saved] = (localStorage.getItem(KEY) || "").split("|");
+          let total = day === today && +saved || 0;
           // a longer step means the timer was held back: hidden tab or sleeping computer
-          if (last && !document.hidden)
+          if (last && !document.hidden) {
             total += Math.min(now - last, 2000);
+            localStorage.setItem(KEY, today + "|" + Math.round(total));
+          }
           last = now;
           const seconds = Math.floor(total / 1000);
-          box.textContent = options.shortsLabel.replace("{m}", Math.floor(seconds / 60)).replace("{s}", seconds % 60);
+          const hours = Math.floor(seconds / 3600);
+          // the part in [ ] is only shown from one hour on
+          box.textContent = options.shortsLabel.replace(/\[(.*)\]/, hours ? "$1" : "").replace("{h}", hours).replace("{m}", Math.floor(seconds / 60) % 60).replace("{s}", seconds % 60);
           if (!box.isConnected)
             document.querySelector("ytd-shorts")?.appendChild(box);
         }, 1000);
@@ -4026,8 +4038,9 @@
           "function_is_auto_hide_bar": "Hide the top bar while watching (move the mouse to the top edge to show it)",
           "function_is_fill_video": "Fill the space around the video (normal mode)",
           "function_is_dock_right": "Attach the panel to the right edge",
-          "function_is_shorts_clock": "Show how long you have been watching Shorts",
-          "shorts_time": "Shorts: {m} min {s} s",
+          "function_is_shorts_clock": "Show how long you have watched Shorts today",
+          "function_shorts_reset_hour": "Start today's Shorts time again from 0 at",
+          "shorts_time": "Shorts today: [{h} h ]{m} min {s} s",
           "btn_chat": "Chat",
           "reset_size": "Panel width",
           "btn_reset": "Reset",
@@ -4057,8 +4070,9 @@
           "function_is_auto_hide_bar": "영상 볼 때 상단 바 숨기기 (마우스를 맨 위로 올리면 나타남)",
           "function_is_fill_video": "일반 모드에서 영상을 여백 없이 꽉 채우기",
           "function_is_dock_right": "댓글창을 오른쪽 끝에 딱 붙이기",
-          "function_is_shorts_clock": "쇼츠 연속 시청 시간 보기",
-          "shorts_time": "쇼츠 {m}분 {s}초째",
+          "function_is_shorts_clock": "오늘 쇼츠 본 시간 보기",
+          "function_shorts_reset_hour": "오늘 쇼츠 본 시간을 0으로 되돌릴 시각",
+          "shorts_time": "오늘 쇼츠 [{h}시간 ]{m}분 {s}초",
           "btn_chat": "채팅",
           "reset_size": "스크립트 창 너비",
           "btn_reset": "너비 초기화",
@@ -4562,9 +4576,14 @@
         isAutoHideBar: "function_is_auto_hide_bar",
         isFillVideo: "function_is_fill_video",
         isDockRight: "function_is_dock_right",
-        isShortsClock: "function_is_shorts_clock"
+        isShortsClock: "function_is_shorts_clock",
+        shortsResetHour: "function_shorts_reset_hour"
       };
-      const content = Object.keys(names).map((key) => row(key, key === "defaultTab" ? `<select id="${key}"><option value="comments"></option><option value="info"></option><option value="videos"></option></select>` : `<input type="checkbox" id="${key}" /><label class="toggle" for="${key}"></label>`)).join("") + row("resetSize", `<button type="button" id="resetSize"></button>`);
+      const choices = {
+        defaultTab: ["comments", "info", "videos"],
+        shortsResetHour: Array.from({ length: 24 }, (_, hour) => String(hour))
+      };
+      const content = Object.keys(names).map((key) => row(key, choices[key] ? `<select id="${key}">${choices[key].map((value) => `<option value="${value}"></option>`).join("")}</select>` : `<input type="checkbox" id="${key}" /><label class="toggle" for="${key}"></label>`)).join("") + row("resetSize", `<button type="button" id="resetSize"></button>`);
       Dialog.showMake({
         title: language.content.function_setting_title,
         content,
@@ -4581,10 +4600,10 @@
           });
           for (const [key, name] of Object.entries(names)) {
             const control = $that.dialogContent.querySelector("#" + key);
-            const prop = key === "defaultTab" ? "value" : "checked";
+            const prop = choices[key] ? "value" : "checked";
             $that.dialogContent.querySelector(`.setting-name[for="${key}"]`).textContent = language.content[name];
             for (const option of control.options || [])
-              option.textContent = language.content["tab_" + option.value];
+              option.textContent = key === "defaultTab" ? language.content["tab_" + option.value] : option.value.padStart(2, "0") + ":00";
             control[prop] = functionState[key];
             control.addEventListener("change", () => {
               functionState[key] = control[prop];
@@ -4624,6 +4643,7 @@
     isFillVideo,
     isDockRight,
     isShortsClock,
+    shortsResetHour,
     defaultTab
   } = StorageUtil.getFunctionState();
   const overwrite_default = false;
@@ -4673,7 +4693,7 @@
       }
     }
     const sourceURL = "debug://youtube-side-tabs/execution.js";
-    const textContent = `(${executionScript})("${communicationKey}", ${JSON.stringify({ miniPlayer: isOpenMiniPlayer, autoHideBar: isAutoHideBar, defaultTab, chatLabel: LangueUtil.getLanguage().content.btn_chat, shortsLabel: isShortsClock && LangueUtil.getLanguage().content.shorts_time })});${"\n\n"}//# sourceURL=${sourceURL}${"\n"}`;
+    const textContent = `(${executionScript})("${communicationKey}", ${JSON.stringify({ miniPlayer: isOpenMiniPlayer, autoHideBar: isAutoHideBar, defaultTab, chatLabel: LangueUtil.getLanguage().content.btn_chat, shortsLabel: isShortsClock && LangueUtil.getLanguage().content.shorts_time, shortsResetHour })});${"\n\n"}//# sourceURL=${sourceURL}${"\n"}`;
     document.documentElement.toggleAttribute("tyt-fill", isFillVideo);
     document.documentElement.toggleAttribute("tyt-dock", isDockRight);
     GM_addElement(document.head || document.documentElement, "script", { textContent });
