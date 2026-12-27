@@ -5,7 +5,7 @@
 // @description       Shows chat, comments, info and related videos in tabs beside the video, with screenshot and loop buttons.
 // @description:ko    채팅·댓글·정보·추천 영상을 영상 오른쪽에 탭으로 보여주고 스크린샷, 반복 재생 버튼을 추가합니다.
 // @icon        data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Crect x='5' y='8' width='14' height='16' rx='2' fill='%23ff4533'/%3E%3Crect x='21' y='8' width='6' height='16' rx='2' fill='%23fff'/%3E%3C/svg%3E
-// @version     2.2.0
+// @version     2.2.1
 // @include     *://*.youtube.com/**
 // @exclude     /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude     /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -54,7 +54,7 @@
   */
 
 
-  var css_248z$2 = "@keyframes relatedElementProvided{0%{background-position-x:3px}to{background-position-x:4px}}html[sidetabs-loaded=icp] #related.ytd-watch-flexy{animation:relatedElementProvided 1ms linear 0s 1 normal forwards}html[sidetabs-loaded=icp] #right-tabs #related.ytd-watch-flexy,html[sidetabs-loaded=icp] #right-tabs ytd-expander#expander,html[sidetabs-loaded=icp] [hidden] #related.ytd-watch-flexy,html[sidetabs-loaded=icp] [hidden] ytd-expander#expander,html[sidetabs-loaded=icp] ytd-comments ytd-expander#expander{animation:initial}#secondary.ytd-watch-flexy{position:relative}#secondary-inner.style-scope.ytd-watch-flexy{height:100%}ytd-watch-flexy #secondary{--tyt-secondary-mt:var(--ytd-margin-6x);--tyt-secondary-mb:var(--ytd-margin-6x);--tyt-secondary-mr:var(--ytd-margin-6x)}ytd-watch-flexy[reduced-top-margin] #secondary{--tyt-secondary-mt:var(--ytd-margin-3x);--tyt-secondary-mb:var(--ytd-margin-3x)}secondary-wrapper{border:0;box-sizing:border-box;contain:size style;flex-wrap:nowrap;height:100%;left:0;max-height:calc(100vh - var(--ytd-toolbar-height, 56px));padding:0;padding-bottom:var(--tyt-secondary-mb);padding-right:var(--tyt-secondary-mr);padding-top:var(--tyt-secondary-mt);position:absolute;right:0;top:0}#right-tabs,secondary-wrapper{display:flex;flex-direction:column;margin:0}#right-tabs{flex-grow:1;padding:0;position:relative}[tyt-tab=\"\"] #right-tabs{flex-grow:0}[tyt-tab=\"\"] #right-tabs .tab-content{border:0}#right-tabs .tab-content{flex-grow:1}ytd-watch-flexy[hide-default-text-inline-expander] #primary.style-scope.ytd-watch-flexy ytd-text-inline-expander{display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden{--comment-pre-load-sizing:90px;border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing)!important;left:2px;margin:0;overflow:hidden;padding:0;pointer-events:none!important;position:fixed!important;top:2px;visibility:collapse;width:var(--comment-pre-load-sizing)!important;z-index:-1}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections{border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections>#contents{border:0;contain:strict;display:flex!important;flex-direction:row;gap:60px;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents{--comment-pre-load-display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:last-child,ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:only-of-type{--comment-pre-load-display:block}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>*{display:var(--comment-pre-load-display)!important}#right-tabs #material-tabs{border:1px solid var(--ytd-searchbox-legacy-border-color);display:flex;overflow:hidden;padding:0;position:relative}[tyt-tab] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1)}[tyt-tab^=\"#\"] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) 0 0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs #material-tabs{outline:0}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>*{pointer-events:none}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>.font-size-right{display:none;pointer-events:auto}ytd-watch-flexy #right-tabs .tab-content{border:1px solid var(--ytd-searchbox-legacy-border-color);border-radius:0 0 var(--tyt-rounded-a1) var(--tyt-rounded-a1);border-top:0;box-sizing:border-box;display:block;display:flex;flex-direction:row;overflow:hidden;padding:0;position:relative;top:0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs .tab-content{height:100%}ytd-watch-flexy #right-tabs .tab-content-cld{--tab-content-padding:var(--ytd-margin-4x);box-sizing:border-box;contain:layout paint;display:block;overflow:auto;padding:var(--tab-content-padding);position:relative;width:100%}#right-tabs,.tab-content,.tab-content-cld{animation:none;transition:none}#right-tabs #emojis.ytd-commentbox{inset:auto 0 auto 0;width:auto}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld{contain:size style;height:100%;position:absolute;width:100%}ytd-watch-flexy #right-tabs .tab-content-cld.tab-content-hidden{contain:size layout paint style;display:none;width:100%}@supports (color:var(--sidetabs-tab-btn-define )){ytd-watch-flexy #right-tabs .tab-btn{background:var(--yt-spec-general-background-a)}html{--tyt-tab-btn-flex-grow:1;--tyt-tab-btn-flex-basis:0%;--tyt-tab-bar-color-1-def:#ff4533;--tyt-tab-bar-color-2-def:var(--yt-brand-light-red);--tyt-tab-bar-color-1:var(--main-color,var(--tyt-tab-bar-color-1-def));--tyt-tab-bar-color-2:var(--main-color,var(--tyt-tab-bar-color-2-def))}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{--tyt-tab-btn-color:var(--yt-spec-text-secondary);background-color:var(--ytd-searchbox-legacy-button-color);border:0;border-bottom:4px solid transparent;color:var(--tyt-tab-btn-color);cursor:pointer;display:inline-block;flex-basis:0%;flex-basis:var(--tyt-tab-btn-flex-basis);flex-grow:1;flex-grow:var(--tyt-tab-btn-flex-grow);flex-shrink:1;font-size:12px;font-weight:500;line-height:18px;overflow:hidden;padding:14px 8px 10px;position:relative;text-align:center;text-decoration:none;text-overflow:clip;text-transform:uppercase;text-transform:var(--yt-button-text-transform,inherit);transition:border .2s linear .1s;white-space:nowrap}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg{fill:var(--iron-icon-fill-color,currentcolor);stroke:var(--iron-icon-stroke-color,none);color:var(--yt-button-color,inherit);height:18px;margin-right:0;opacity:.5;padding-right:0;vertical-align:bottom}ytd-watch-flexy #right-tabs .tab-btn{--sidetabs-btn-txt-ml:8px}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]{--sidetabs-btn-txt-ml:0px}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg+span{margin-left:var(--sidetabs-btn-txt-ml)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content] svg{pointer-events:none}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-focus-color);border-bottom-color:var(--tyt-tab-bar-color-1);border-bottom:2px solid var(--tyt-tab-bar-color-2);font-weight:500;outline:0}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-hover-color)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{user-select:none!important}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].tab-btn-hidden{display:none}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"],ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]:hover{--tyt-tab-btn-color:var(--yt-spec-text-disabled)}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"] span#tyt-cm-count:empty{display:none}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{color:currentColor;display:inline-block;font-size:inherit;text-align:left;transform:scaleX(.8);width:4em}}@supports (color:var(--tyt-cm-count-define )){ytd-watch-flexy{--tyt-x-loading-content-letter-spacing:2px}html{--sidetabs-text-loading:\"Loading\";--sidetabs-text-fetching:\"Fetching\";--sidetabs-panel-loading:var(--sidetabs-text-loading)}html:lang(ja){--sidetabs-text-loading:\"読み込み中\";--sidetabs-text-fetching:\"フェッチ..\"}html:lang(ko){--sidetabs-text-loading:\"로딩..\";--sidetabs-text-fetching:\"가져오기..\"}html:lang(zh-Hant){--sidetabs-text-loading:\"載入中\";--sidetabs-text-fetching:\"擷取中\"}html:lang(zh-Hans){--sidetabs-text-loading:\"加载中\";--sidetabs-text-fetching:\"抓取中\"}html:lang(ru){--sidetabs-text-loading:\"Загрузка\";--sidetabs-text-fetching:\"Получение\"}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{content:var(--sidetabs-text-loading);letter-spacing:var(--tyt-x-loading-content-letter-spacing)}}@supports (color:var(--sidetabs-font-size-btn-define )){.font-size-right{align-content:space-evenly;bottom:0;display:inline-flex;flex-direction:column;justify-content:space-evenly;padding:4px 0;pointer-events:none;position:absolute;right:0;top:0;width:16px}html body ytd-watch-flexy.style-scope .font-size-btn{user-select:none!important}.font-size-btn{--tyt-font-size-btn-display:none;background-color:var(--yt-spec-badge-chip-background);box-sizing:border-box;color:var(--yt-spec-text-secondary);cursor:pointer;display:var(--tyt-font-size-btn-display,none);font-family:Menlo,Lucida Console,Monaco,Consolas,monospace;font-weight:900;height:12px;line-height:100%;margin:0;padding:0;pointer-events:all;position:relative;transform-origin:left top;transition:background-color 90ms linear,color 90ms linear;width:12px}.font-size-btn:hover{background-color:var(--yt-spec-text-primary);color:var(--yt-spec-general-background-a)}@supports (zoom:0.5){.tab-btn .font-size-btn{--tyt-font-size-btn-display:none}.tab-btn.active:hover .font-size-btn{--tyt-font-size-btn-display:inline-block}}}body ytd-watch-flexy:not([is-two-columns_]) #columns.ytd-watch-flexy{flex-direction:column}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy{box-sizing:border-box;display:block;width:100%}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper{contain:content;height:auto;padding-left:var(--ytd-margin-6x)}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper #right-tabs{overflow:auto}[tyt-chat=\"+\"]{--tyt-chat-grow:1}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]{display:flex;flex-direction:column;flex-grow:var(--tyt-chat-grow);flex-shrink:0}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]>#chat{flex-grow:var(--tyt-chat-grow)}ytd-watch-flexy[is-two-columns_]:not([theater]) #columns.style-scope.ytd-watch-flexy{min-height:calc(100vh - var(--ytd-toolbar-height, 56px))}ytd-watch-flexy[is-two-columns_]:not([full-bleed-player]) ytd-live-chat-frame#chat{height:auto!important;min-height:auto!important}ytd-watch-flexy[tyt-tab^=\"#\"]:not([is-two-columns_]):not([tyt-chat=\"+\"]) #right-tabs{min-height:var(--ytd-watch-flexy-chat-max-height)}body ytd-watch-flexy:not([is-two-columns_]) #chat.ytd-watch-flexy{margin-top:0}body ytd-watch-flexy:not([is-two-columns_]) ytd-watch-metadata.ytd-watch-flexy{margin-bottom:0}ytd-watch-metadata.ytd-watch-flexy ytd-metadata-row-container-renderer{display:none}#tab-info [show-expand-button] #expand-sizer.ytd-text-inline-expander{visibility:initial}#tab-info #collapse.button.ytd-text-inline-expander{display:none}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow{border:6px solid transparent;opacity:.65}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow:hover,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow:hover{opacity:1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#left-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;left:-20px;position:absolute;top:0;width:40px;z-index:-1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#right-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;position:absolute;right:-20px;top:0;width:40px;z-index:-1}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id][visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED]{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0;height:auto;max-height:none;min-height:auto}secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #body.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #content.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] ytd-transcript-renderer:not(:empty){flex-grow:1;height:auto;max-height:none;min-height:auto}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer{position:relative}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer>[panel-target-id]:only-child{contain:style size}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-list-renderer.ytd-transcript-search-panel-renderer{contain:strict;flex-grow:1}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer,secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer>.segment{contain:layout paint style}body ytd-watch-flexy[theater] #secondary.ytd-watch-flexy{margin-top:var(--ytd-margin-3x);padding-top:0}body ytd-watch-flexy[theater] secondary-wrapper{margin-top:0;padding-top:0}body ytd-watch-flexy[theater] #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}#tab-comments ytd-comments#comments [field-of-cm-count]{margin-top:0}#tab-info>ytd-expandable-video-description-body-renderer{margin-bottom:var(--ytd-margin-3x)}#tab-info [class]:last-child{margin-bottom:0;padding-bottom:0}#tab-info ytd-rich-metadata-row-renderer ytd-rich-metadata-renderer{max-width:none}ytd-watch-flexy[is-two-columns_] secondary-wrapper #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-3x)}ytd-watch-flexy[tyt-tab] tp-yt-paper-tooltip{contain:content;white-space:nowrap}ytd-watch-info-text tp-yt-paper-tooltip.style-scope.ytd-watch-info-text{margin-bottom:-300px;margin-top:-96px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata{font-size:1.2rem;line-height:1.8rem}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata yt-animated-rolling-number{font-size:inherit}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata #info-container.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-flexy[hide-default-text-inline-expander]{--tyt-bottom-watch-metadata-margin:6px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata>#description-inner.ytd-watch-metadata{margin:6px 12px}[hide-default-text-inline-expander] ytd-watch-metadata[title-headline-xs] h1.ytd-watch-metadata{font-size:1.8rem}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-merch-shelf-renderer{border:0;margin:0;padding:0}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-watch-metadata.ytd-watch-flexy{margin-bottom:6px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--horizontal .yt-video-attribute-view-model__link-container .yt-video-attribute-view-model__hero-section{flex-shrink:0}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model__overflow-menu{background:var(--yt-emoji-picker-category-background-color);border-radius:99px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-square.yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-height:128px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-width:128px}#tab-info ytd-reel-shelf-renderer #items.yt-horizontal-list-renderer ytd-reel-item-renderer.yt-horizontal-list-renderer{max-width:142px}ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #date-text.style-scope.ytd-watch-info-text,ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #view-count.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-info-text:not([detailed]) #info.ytd-watch-info-text a.yt-simple-endpoint.yt-formatted-string{pointer-events:none}body ytd-app>ytd-popup-container>tp-yt-iron-dropdown>#contentWrapper>[slot=dropdown-content]{backdrop-filter:none}#tab-info [tyt-clone-refresh-count]{overflow:visible!important}#tab-info #items.ytd-horizontal-card-list-renderer yt-video-attribute-view-model.ytd-horizontal-card-list-renderer{contain:layout}#tab-info #thumbnail-container.ytd-structured-description-channel-lockup-renderer,#tab-info ytd-media-lockup-renderer[is-compact] #thumbnail-container.ytd-media-lockup-renderer{flex-shrink:0}secondary-wrapper ytd-donation-unavailable-renderer{--ytd-margin-6x:var(--ytd-margin-2x);--ytd-margin-5x:var(--ytd-margin-2x);--ytd-margin-4x:var(--ytd-margin-2x);--ytd-margin-3x:var(--ytd-margin-2x)}[tyt-no-less-btn] #less{display:none}.tyt-metadata-hover-resized #analytics-button,.tyt-metadata-hover-resized #purchase-button,.tyt-metadata-hover-resized #sponsor-button,.tyt-metadata-hover-resized #subscribe-button{display:none!important}.tyt-metadata-hover #upload-info{flex-basis:100vw;flex-shrink:0;max-width:max-content;min-width:max-content}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #playlist-thumbnail.style-scope.ytd-structured-description-playlist-lockup-renderer{max-width:100%}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #lockup-container.ytd-structured-description-playlist-lockup-renderer{padding:1px}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #thumbnail.ytd-structured-description-playlist-lockup-renderer{outline:1px solid hsla(0,0%,50%,.5)}ytd-live-chat-frame#chat[collapsed] ytd-message-renderer~#show-hide-button.ytd-live-chat-frame>ytd-toggle-button-renderer.ytd-live-chat-frame{padding:0}.tyt-info-invisible{display:none}[tyt-tab=\"#tab-list\"] secondary-wrapper>ytd-playlist-panel-renderer#playlist{flex-grow:1;flex-shrink:1;max-height:unset!important;overflow:auto}[tyt-tab=\"#tab-list\"] secondary-wrapper>ytd-playlist-panel-renderer#playlist>#container{max-height:unset!important}secondary-wrapper ytd-playlist-panel-renderer{--ytd-margin-6x:var(--ytd-margin-3x)}ytd-watch-flexy[theater] ytd-playlist-panel-renderer[collapsible][collapsed] .header.ytd-playlist-panel-renderer{padding:6px 8px}ytd-watch-flexy[theater] #playlist.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}ytd-watch-flexy[theater] #right-tabs .tab-btn[tyt-tab-content]{border-bottom:0 solid transparent;padding:8px 4px 6px}ytd-watch-flexy{--tyt-bottom-watch-metadata-margin:12px}ytd-watch-flexy[rounded-info-panel],ytd-watch-flexy[rounded-player-large]{--tyt-rounded-a1:${VAL_ROUNDED_A1}px}#bottom-row.style-scope.ytd-watch-metadata .item.ytd-watch-metadata{margin-right:var(--tyt-bottom-watch-metadata-margin,12px);margin-top:var(--tyt-bottom-watch-metadata-margin,12px)}#cinematics{contain:layout style size}body[data-ytlstm-theater-mode] #secondary-inner[class]>secondary-wrapper[class]:not(#chat-container):not(#chat){display:flex!important}body[data-ytlstm-theater-mode] secondary-wrapper{all:unset;height:100vh}body[data-ytlstm-theater-mode] #right-tabs{display:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat=\"+\"]{--tyt-chat-grow:unset}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat-container.style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #columns.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary-inner.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat-container].style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] secondary-wrapper{pointer-events:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat[class]{pointer-events:auto}@supports (color:var(--tyt-fix-20251124 )){#below ytd-watch-metadata .ytTextCarouselItemViewModelImageType{height:16px;width:16px}#below ytd-watch-metadata yt-text-carousel-item-view-model{column-gap:6px}#below ytd-watch-metadata ytd-watch-info-text#ytd-watch-info-text{font-size:inherit;line-height:inherit}}";
+  var css_248z$2 = "@keyframes relatedElementProvided{0%{background-position-x:3px}to{background-position-x:4px}}html[sidetabs-loaded=icp] #related.ytd-watch-flexy{animation:relatedElementProvided 1ms linear 0s 1 normal forwards}html[sidetabs-loaded=icp] #right-tabs #related.ytd-watch-flexy,html[sidetabs-loaded=icp] #right-tabs ytd-expander#expander,html[sidetabs-loaded=icp] [hidden] #related.ytd-watch-flexy,html[sidetabs-loaded=icp] [hidden] ytd-expander#expander,html[sidetabs-loaded=icp] ytd-comments ytd-expander#expander{animation:initial}#secondary.ytd-watch-flexy{position:relative}#secondary-inner.style-scope.ytd-watch-flexy{height:100%}ytd-watch-flexy #secondary{--tyt-secondary-mt:var(--ytd-margin-6x);--tyt-secondary-mb:var(--ytd-margin-6x);--tyt-secondary-mr:var(--ytd-margin-6x)}ytd-watch-flexy[reduced-top-margin] #secondary{--tyt-secondary-mt:var(--ytd-margin-3x);--tyt-secondary-mb:var(--ytd-margin-3x)}secondary-wrapper{border:0;box-sizing:border-box;contain:size style;flex-wrap:nowrap;height:100%;left:0;max-height:calc(100vh - var(--ytd-toolbar-height, 56px));padding:0;padding-bottom:var(--tyt-secondary-mb);padding-right:var(--tyt-secondary-mr);padding-top:var(--tyt-secondary-mt);position:absolute;right:0;top:0}#right-tabs,secondary-wrapper{display:flex;flex-direction:column;margin:0}#right-tabs{flex-grow:1;padding:0;position:relative}[tyt-tab=\"\"] #right-tabs{flex-grow:0}[tyt-tab=\"\"] #right-tabs .tab-content{border:0}#right-tabs .tab-content{flex-grow:1}ytd-watch-flexy[hide-default-text-inline-expander] #primary.style-scope.ytd-watch-flexy ytd-text-inline-expander{display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden{--comment-pre-load-sizing:90px;border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing)!important;left:2px;margin:0;overflow:hidden;padding:0;pointer-events:none!important;position:fixed!important;top:2px;visibility:collapse;width:var(--comment-pre-load-sizing)!important;z-index:-1}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections{border:0;contain:strict;display:block!important;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments>ytd-item-section-renderer#sections>#contents{border:0;contain:strict;display:flex!important;flex-direction:row;gap:60px;height:var(--comment-pre-load-sizing);margin:0;overflow:hidden;padding:0;width:var(--comment-pre-load-sizing)}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents{--comment-pre-load-display:none}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:last-child,ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>:only-of-type{--comment-pre-load-display:block}ytd-watch-flexy:not([keep-comments-scroller]) #tab-comments.tab-content-hidden ytd-comments#comments #contents>*{display:var(--comment-pre-load-display)!important}#right-tabs #material-tabs{border:1px solid var(--ytd-searchbox-legacy-border-color);display:flex;overflow:hidden;padding:0;position:relative}[tyt-tab] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1) var(--tyt-rounded-a1)}[tyt-tab^=\"#\"] #right-tabs #material-tabs{border-radius:var(--tyt-rounded-a1) var(--tyt-rounded-a1) 0 0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs #material-tabs{outline:0}#right-tabs #material-tabs a.tab-btn[tyt-tab-content]>*{pointer-events:none}ytd-watch-flexy #right-tabs .tab-content{border:1px solid var(--ytd-searchbox-legacy-border-color);border-radius:0 0 var(--tyt-rounded-a1) var(--tyt-rounded-a1);border-top:0;box-sizing:border-box;display:block;display:flex;flex-direction:row;overflow:hidden;padding:0;position:relative;top:0}ytd-watch-flexy:not([is-two-columns_]) #right-tabs .tab-content{height:100%}ytd-watch-flexy #right-tabs .tab-content-cld{--tab-content-padding:var(--ytd-margin-4x);box-sizing:border-box;contain:layout paint;display:block;overflow:auto;padding:var(--tab-content-padding);position:relative;width:100%}#right-tabs,.tab-content,.tab-content-cld{animation:none;transition:none}#right-tabs #emojis.ytd-commentbox{inset:auto 0 auto 0;width:auto}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld{contain:size style;height:100%;position:absolute;width:100%}ytd-watch-flexy #right-tabs .tab-content-cld.tab-content-hidden{contain:size layout paint style;display:none;width:100%}@supports (color:var(--sidetabs-tab-btn-define )){ytd-watch-flexy #right-tabs .tab-btn{background:var(--yt-spec-general-background-a)}html{--tyt-tab-btn-flex-grow:1;--tyt-tab-btn-flex-basis:0%;--tyt-tab-bar-color-1-def:#ff4533;--tyt-tab-bar-color-2-def:var(--yt-brand-light-red);--tyt-tab-bar-color-1:var(--main-color,var(--tyt-tab-bar-color-1-def));--tyt-tab-bar-color-2:var(--main-color,var(--tyt-tab-bar-color-2-def))}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{--tyt-tab-btn-color:var(--yt-spec-text-secondary);background-color:var(--ytd-searchbox-legacy-button-color);border:0;border-bottom:4px solid transparent;color:var(--tyt-tab-btn-color);cursor:pointer;display:inline-block;flex-basis:0%;flex-basis:var(--tyt-tab-btn-flex-basis);flex-grow:1;flex-grow:var(--tyt-tab-btn-flex-grow);flex-shrink:1;font-size:12px;font-weight:500;line-height:18px;overflow:hidden;padding:14px 8px 10px;position:relative;text-align:center;text-decoration:none;text-overflow:clip;text-transform:uppercase;text-transform:var(--yt-button-text-transform,inherit);transition:border .2s linear .1s;white-space:nowrap}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg{fill:var(--iron-icon-fill-color,currentcolor);stroke:var(--iron-icon-stroke-color,none);color:var(--yt-button-color,inherit);height:18px;margin-right:0;opacity:.5;padding-right:0;vertical-align:bottom}ytd-watch-flexy #right-tabs .tab-btn{--sidetabs-btn-txt-ml:8px}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]{--sidetabs-btn-txt-ml:0px}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]>svg+span{margin-left:var(--sidetabs-btn-txt-ml)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content] svg{pointer-events:none}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-focus-color);border-bottom-color:var(--tyt-tab-bar-color-1);border-bottom:2px solid var(--tyt-tab-bar-color-2);font-weight:500;outline:0}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].active svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover{--tyt-tab-btn-color:var(--yt-spec-text-primary);background-color:var(--ytd-searchbox-legacy-button-hover-color)}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]:not(.active):hover svg{opacity:.9}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content]{user-select:none!important}ytd-watch-flexy #right-tabs .tab-btn[tyt-tab-content].tab-btn-hidden{display:none}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"],ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"]:hover{--tyt-tab-btn-color:var(--yt-spec-text-disabled)}ytd-watch-flexy[tyt-comment-disabled] #right-tabs .tab-btn[tyt-tab-content=\"#tab-comments\"] span#tyt-cm-count:empty{display:none}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{color:currentColor;display:inline-block;font-size:inherit;text-align:left;transform:scaleX(.8);width:4em}}@supports (color:var(--tyt-cm-count-define )){ytd-watch-flexy{--tyt-x-loading-content-letter-spacing:2px}html{--sidetabs-text-loading:\"Loading\";--sidetabs-text-fetching:\"Fetching\";--sidetabs-panel-loading:var(--sidetabs-text-loading)}html:lang(ja){--sidetabs-text-loading:\"読み込み中\";--sidetabs-text-fetching:\"フェッチ..\"}html:lang(ko){--sidetabs-text-loading:\"로딩..\";--sidetabs-text-fetching:\"가져오기..\"}html:lang(zh-Hant){--sidetabs-text-loading:\"載入中\";--sidetabs-text-fetching:\"擷取中\"}html:lang(zh-Hans){--sidetabs-text-loading:\"加载中\";--sidetabs-text-fetching:\"抓取中\"}html:lang(ru){--sidetabs-text-loading:\"Загрузка\";--sidetabs-text-fetching:\"Получение\"}ytd-watch-flexy #right-tabs .tab-btn span#tyt-cm-count:empty:after{content:var(--sidetabs-text-loading);letter-spacing:var(--tyt-x-loading-content-letter-spacing)}}body ytd-watch-flexy:not([is-two-columns_]) #columns.ytd-watch-flexy{flex-direction:column}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy{box-sizing:border-box;display:block;width:100%}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper{contain:content;height:auto;padding-left:var(--ytd-margin-6x)}body ytd-watch-flexy:not([is-two-columns_]) #secondary.ytd-watch-flexy secondary-wrapper #right-tabs{overflow:auto}[tyt-chat=\"+\"]{--tyt-chat-grow:1}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]{display:flex;flex-direction:column;flex-grow:var(--tyt-chat-grow);flex-shrink:0}[tyt-chat=\"+\"] secondary-wrapper>[tyt-chat-container]>#chat{flex-grow:var(--tyt-chat-grow)}ytd-watch-flexy[is-two-columns_]:not([theater]) #columns.style-scope.ytd-watch-flexy{min-height:calc(100vh - var(--ytd-toolbar-height, 56px))}ytd-watch-flexy[is-two-columns_]:not([full-bleed-player]) ytd-live-chat-frame#chat{height:auto!important;min-height:auto!important}ytd-watch-flexy[tyt-tab^=\"#\"]:not([is-two-columns_]):not([tyt-chat=\"+\"]) #right-tabs{min-height:var(--ytd-watch-flexy-chat-max-height)}body ytd-watch-flexy:not([is-two-columns_]) #chat.ytd-watch-flexy{margin-top:0}body ytd-watch-flexy:not([is-two-columns_]) ytd-watch-metadata.ytd-watch-flexy{margin-bottom:0}ytd-watch-metadata.ytd-watch-flexy ytd-metadata-row-container-renderer{display:none}#tab-info [show-expand-button] #expand-sizer.ytd-text-inline-expander{visibility:initial}#tab-info #collapse.button.ytd-text-inline-expander{display:none}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow{border:6px solid transparent;opacity:.65}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#left-arrow-container.ytd-video-description-infocards-section-renderer>#left-arrow:hover,#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>#right-arrow-container.ytd-video-description-infocards-section-renderer>#right-arrow:hover{opacity:1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#left-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;left:-20px;position:absolute;top:0;width:40px;z-index:-1}#tab-info #social-links.style-scope.ytd-video-description-infocards-section-renderer>div#right-arrow-container:before{background:transparent;content:\"\";display:block;height:40px;position:absolute;right:-20px;top:0;width:40px;z-index:-1}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0}body ytd-watch-flexy[is-two-columns_][tyt-egm-panel_] #columns.style-scope.ytd-watch-flexy #panels.style-scope.ytd-watch-flexy ytd-engagement-panel-section-list-renderer[target-id][visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED]{display:flex;flex-direction:column;flex-grow:1;flex-shrink:0;height:auto;max-height:none;min-height:auto}secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #body.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] #content.ytd-transcript-renderer:not(:empty),secondary-wrapper [visibility=ENGAGEMENT_PANEL_VISIBILITY_EXPANDED] ytd-transcript-renderer:not(:empty){flex-grow:1;height:auto;max-height:none;min-height:auto}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer{position:relative}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer>[panel-target-id]:only-child{contain:style size}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-list-renderer.ytd-transcript-search-panel-renderer{contain:strict;flex-grow:1}secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer,secondary-wrapper #content.ytd-engagement-panel-section-list-renderer ytd-transcript-segment-renderer.style-scope.ytd-transcript-segment-list-renderer>.segment{contain:layout paint style}body ytd-watch-flexy[theater] #secondary.ytd-watch-flexy{margin-top:var(--ytd-margin-3x);padding-top:0}body ytd-watch-flexy[theater] secondary-wrapper{margin-top:0;padding-top:0}body ytd-watch-flexy[theater] #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}#tab-comments ytd-comments#comments [field-of-cm-count]{margin-top:0}#tab-info>ytd-expandable-video-description-body-renderer{margin-bottom:var(--ytd-margin-3x)}#tab-info [class]:last-child{margin-bottom:0;padding-bottom:0}#tab-info ytd-rich-metadata-row-renderer ytd-rich-metadata-renderer{max-width:none}ytd-watch-flexy[is-two-columns_] secondary-wrapper #chat.ytd-watch-flexy{margin-bottom:var(--ytd-margin-3x)}ytd-watch-flexy[tyt-tab] tp-yt-paper-tooltip{contain:content;white-space:nowrap}ytd-watch-info-text tp-yt-paper-tooltip.style-scope.ytd-watch-info-text{margin-bottom:-300px;margin-top:-96px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata{font-size:1.2rem;line-height:1.8rem}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata yt-animated-rolling-number{font-size:inherit}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata #info-container.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-flexy[hide-default-text-inline-expander]{--tyt-bottom-watch-metadata-margin:6px}[hide-default-text-inline-expander] #bottom-row #description.ytd-watch-metadata>#description-inner.ytd-watch-metadata{margin:6px 12px}[hide-default-text-inline-expander] ytd-watch-metadata[title-headline-xs] h1.ytd-watch-metadata{font-size:1.8rem}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-merch-shelf-renderer{border:0;margin:0;padding:0}ytd-watch-flexy[is-two-columns_][hide-default-text-inline-expander] #below.style-scope.ytd-watch-flexy ytd-watch-metadata.ytd-watch-flexy{margin-bottom:6px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--horizontal .yt-video-attribute-view-model__link-container .yt-video-attribute-view-model__hero-section{flex-shrink:0}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model__overflow-menu{background:var(--yt-emoji-picker-category-background-color);border-radius:99px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-square.yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-height:128px}#tab-info yt-video-attribute-view-model .yt-video-attribute-view-model--image-large .yt-video-attribute-view-model__hero-section{max-width:128px}#tab-info ytd-reel-shelf-renderer #items.yt-horizontal-list-renderer ytd-reel-item-renderer.yt-horizontal-list-renderer{max-width:142px}ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #date-text.style-scope.ytd-watch-info-text,ytd-watch-info-text#ytd-watch-info-text.style-scope.ytd-watch-metadata #view-count.style-scope.ytd-watch-info-text{align-items:center}ytd-watch-info-text:not([detailed]) #info.ytd-watch-info-text a.yt-simple-endpoint.yt-formatted-string{pointer-events:none}body ytd-app>ytd-popup-container>tp-yt-iron-dropdown>#contentWrapper>[slot=dropdown-content]{backdrop-filter:none}#tab-info [tyt-clone-refresh-count]{overflow:visible!important}#tab-info #items.ytd-horizontal-card-list-renderer yt-video-attribute-view-model.ytd-horizontal-card-list-renderer{contain:layout}#tab-info #thumbnail-container.ytd-structured-description-channel-lockup-renderer,#tab-info ytd-media-lockup-renderer[is-compact] #thumbnail-container.ytd-media-lockup-renderer{flex-shrink:0}secondary-wrapper ytd-donation-unavailable-renderer{--ytd-margin-6x:var(--ytd-margin-2x);--ytd-margin-5x:var(--ytd-margin-2x);--ytd-margin-4x:var(--ytd-margin-2x);--ytd-margin-3x:var(--ytd-margin-2x)}.tyt-metadata-hover-resized #analytics-button,.tyt-metadata-hover-resized #purchase-button,.tyt-metadata-hover-resized #sponsor-button,.tyt-metadata-hover-resized #subscribe-button{display:none!important}.tyt-metadata-hover #upload-info{flex-basis:100vw;flex-shrink:0;max-width:max-content;min-width:max-content}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #playlist-thumbnail.style-scope.ytd-structured-description-playlist-lockup-renderer{max-width:100%}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #lockup-container.ytd-structured-description-playlist-lockup-renderer{padding:1px}#tab-info ytd-structured-description-playlist-lockup-renderer[collections] #thumbnail.ytd-structured-description-playlist-lockup-renderer{outline:1px solid hsla(0,0%,50%,.5)}ytd-live-chat-frame#chat[collapsed] ytd-message-renderer~#show-hide-button.ytd-live-chat-frame>ytd-toggle-button-renderer.ytd-live-chat-frame{padding:0}[tyt-tab=\"#tab-list\"] secondary-wrapper>ytd-playlist-panel-renderer#playlist{flex-grow:1;flex-shrink:1;max-height:unset!important;overflow:auto}[tyt-tab=\"#tab-list\"] secondary-wrapper>ytd-playlist-panel-renderer#playlist>#container{max-height:unset!important}secondary-wrapper ytd-playlist-panel-renderer{--ytd-margin-6x:var(--ytd-margin-3x)}ytd-watch-flexy[theater] ytd-playlist-panel-renderer[collapsible][collapsed] .header.ytd-playlist-panel-renderer{padding:6px 8px}ytd-watch-flexy[theater] #playlist.ytd-watch-flexy{margin-bottom:var(--ytd-margin-2x)}ytd-watch-flexy[theater] #right-tabs .tab-btn[tyt-tab-content]{border-bottom:0 solid transparent;padding:8px 4px 6px}ytd-watch-flexy{--tyt-bottom-watch-metadata-margin:12px}ytd-watch-flexy[rounded-info-panel],ytd-watch-flexy[rounded-player-large]{--tyt-rounded-a1:${VAL_ROUNDED_A1}px}#bottom-row.style-scope.ytd-watch-metadata .item.ytd-watch-metadata{margin-right:var(--tyt-bottom-watch-metadata-margin,12px);margin-top:var(--tyt-bottom-watch-metadata-margin,12px)}#cinematics{contain:layout style size}body[data-ytlstm-theater-mode] #secondary-inner[class]>secondary-wrapper[class]:not(#chat-container):not(#chat){display:flex!important}body[data-ytlstm-theater-mode] secondary-wrapper{all:unset;height:100vh}body[data-ytlstm-theater-mode] #right-tabs{display:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat=\"+\"]{--tyt-chat-grow:unset}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat-container.style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #columns.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary-inner.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #secondary.style-scope.ytd-watch-flexy,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] [tyt-chat-container].style-scope,body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] secondary-wrapper{pointer-events:none}body[data-ytlstm-theater-mode] [data-ytlstm-chat-over-video] #chat[class]{pointer-events:auto}@supports (color:var(--tyt-fix-20251124 )){#below ytd-watch-metadata .ytTextCarouselItemViewModelImageType{height:16px;width:16px}#below ytd-watch-metadata yt-text-carousel-item-view-model{column-gap:6px}#below ytd-watch-metadata ytd-watch-info-text#ytd-watch-info-text{font-size:inherit;line-height:inherit}}";
 
   var css_248z$1 = "[tyt-tab] #right-tabs #material-tabs,[tyt-tab^=\"#\"] #right-tabs #material-tabs{border-radius:12px 12px 0 0!important}ytd-watch-flexy #right-tabs .tab-content{border-radius:0 0 12px 12px!important}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld{scrollbar-color:rgba(0,0,0,.25) transparent;scrollbar-width:thin}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld::-webkit-scrollbar{width:4px}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld::-webkit-scrollbar-thumb{background-color:rgba(0,0,0,.25);border-radius:4px}ytd-watch-flexy[is-two-columns_] #right-tabs .tab-content-cld::-webkit-scrollbar-track{background:transparent}";
 
@@ -191,9 +191,6 @@
   };
 
   const executionScript = (communicationKey, options) => {
-    const DEBUG_5084 = false;
-    const DEBUG_5085 = false;
-    const DEBUG_handleNavigateFactory = false;
     if (typeof trustedTypes !== "undefined" && trustedTypes.defaultPolicy === null) {
       let s = (s2) => s2;
       trustedTypes.createPolicy("default", { createHTML: s, createScriptURL: s, createScript: s });
@@ -224,28 +221,13 @@
             <div id="waves" class="style-scope paper-ripple"></div>
         </paper-ripple>
         `;
-        let str_fbtns = `
-    <div class="font-size-right">
-    <div class="font-size-btn font-size-plus" tyt-di="8rdLQ">
-    <svg width="12" height="12" viewbox="0 0 50 50" preserveAspectRatio="xMidYMid meet" 
-    stroke="currentColor" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-size">
-      <path d="M12 25H38M25 12V38"/>
-    </svg>
-    </div><div class="font-size-btn font-size-minus" tyt-di="8rdLQ">
-    <svg width="12" height="12" viewbox="0 0 50 50" preserveAspectRatio="xMidYMid meet"
-    stroke="currentColor" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-size">
-      <path d="M12 25h26"/>
-    </svg>
-    </div>
-    </div>
-    `.replace(/[\r\n]+/g, "");
         const str_tabs = [
-          `<a id="tab-btn3" tyt-di="q9Kjc" tyt-tab-content="#tab-comments" class="tab-btn${(hiddenTabsByUserCSS & 2) === 2 ? " tab-btn-hidden" : ""}">${svgElm(16, 16, 120, 120, svgComments)}<span id="tyt-cm-count"></span>${str1}${str_fbtns}</a>`,
-          `<a id="tab-btn4" tyt-di="q9Kjc" tyt-tab-content="#tab-videos" class="tab-btn${(hiddenTabsByUserCSS & 4) === 4 ? " tab-btn-hidden" : ""}">${sTabBtnVideos}${str1}${str_fbtns}</a>`,
-          `<a id="tab-btn1" tyt-di="q9Kjc" tyt-tab-content="#tab-info" class="tab-btn${(hiddenTabsByUserCSS & 1) === 1 ? " tab-btn-hidden" : ""}">${sTabBtnInfo}${str1}${str_fbtns}</a>`,
-          `<a id="tab-btn5" tyt-di="q9Kjc" tyt-tab-content="#tab-list" class="tab-btn tab-btn-hidden">${sTabBtnPlayList}${str1}${str_fbtns}</a>`,
-          `<a id="tyt-chat-tab" tyt-di="q9Kjc" tyt-tab-content="#tab-chat" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgChat)}<span></span>${str1}${str_fbtns}</a>`,
-          `<a id="tyt-etc-tab" tyt-di="q9Kjc" tyt-tab-content="#tab-etc" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgEtc)}<span></span>${str1}${str_fbtns}</a>`
+          `<a id="tab-btn3" tyt-tab-content="#tab-comments" class="tab-btn">${svgElm(16, 16, 120, 120, svgComments)}<span id="tyt-cm-count"></span>${str1}</a>`,
+          `<a id="tab-btn4" tyt-tab-content="#tab-videos" class="tab-btn">${sTabBtnVideos}${str1}</a>`,
+          `<a id="tab-btn1" tyt-tab-content="#tab-info" class="tab-btn">${sTabBtnInfo}${str1}</a>`,
+          `<a id="tab-btn5" tyt-tab-content="#tab-list" class="tab-btn tab-btn-hidden">${sTabBtnPlayList}${str1}</a>`,
+          `<a id="tyt-chat-tab" tyt-tab-content="#tab-chat" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgChat)}<span></span>${str1}</a>`,
+          `<a id="tyt-etc-tab" tyt-tab-content="#tab-etc" class="tab-btn tab-btn-hidden">${svgElm(16, 16, 20, 20, svgEtc)}<span></span>${str1}</a>`
         ].join("");
         let addHTML = `
         <div id="right-tabs">
@@ -316,12 +298,6 @@
       }, isTheater = function() {
         const ytdFlexyElm = elements.flexy;
         return ytdFlexyElm && ytdFlexyElm.hasAttribute000("theater");
-      }, ytBtnSetTheater = function() {
-        if (!isTheater()) {
-          const sizeBtn = document.querySelector("ytd-watch-flexy #ytd-player button.ytp-size-button");
-          if (sizeBtn)
-            sizeBtn.click();
-        }
       }, ytBtnCancelTheater = function() {
         if (isTheater()) {
           const sizeBtn = document.querySelector("ytd-watch-flexy #ytd-player button.ytp-size-button");
@@ -443,7 +419,6 @@
           cnt.collapsed = false;
         }
       };
-      let executionFinished = 0;
       if (typeof CustomElementRegistry === "undefined")
         return;
       if (CustomElementRegistry.prototype.define000)
@@ -453,9 +428,6 @@
       const HTMLElement_ = HTMLElement.prototype.constructor;
       const qsOne = (elm, selector) => {
         return HTMLElement_.prototype.querySelector.call(elm, selector);
-      };
-      const qsAll = (elm, selector) => {
-        return HTMLElement_.prototype.querySelectorAll.call(elm, selector);
       };
       const defineProperties = (p, o) => {
         if (!p) {
@@ -598,7 +570,6 @@
           }
         }
       };
-      const DISABLE_FLAGS_SHADYDOM_FREE = true;
       (() => {
         let e = "undefined" != typeof unsafeWindow ? unsafeWindow : void 0 instanceof Window ? void 0 : window;
         if (!e._ytConfigHacks) {
@@ -687,14 +658,12 @@
             flags.web_watch_theater_chat = false;
             flags.suppress_error_204_logging = true;
             flags.kevlar_watch_grid = false;
-            if (DISABLE_FLAGS_SHADYDOM_FREE) {
-              flags.enable_shadydom_free_scoped_node_methods = false;
-              flags.enable_shadydom_free_scoped_query_methods = false;
-              flags.enable_shadydom_free_scoped_readonly_properties_batch_one = false;
-              flags.enable_shadydom_free_parent_node = false;
-              flags.enable_shadydom_free_children = false;
-              flags.enable_shadydom_free_last_child = false;
-            }
+            flags.enable_shadydom_free_scoped_node_methods = false;
+            flags.enable_shadydom_free_scoped_query_methods = false;
+            flags.enable_shadydom_free_scoped_readonly_properties_batch_one = false;
+            flags.enable_shadydom_free_parent_node = false;
+            flags.enable_shadydom_free_children = false;
+            flags.enable_shadydom_free_last_child = false;
           }
         }
       });
@@ -770,7 +739,6 @@
         return d.version = 2, d;
       })();
       const isPassiveArgSupport = typeof IntersectionObserver === "function";
-      const bubblePassive = isPassiveArgSupport ? { capture: false, passive: true } : false;
       const capturePassive = isPassiveArgSupport ? { capture: true, passive: true } : true;
       class Attributer {
         constructor(list) {
@@ -821,11 +789,6 @@
           return null;
         const mainInfo = infoExpander.matches("[tyt-main-info]") ? infoExpander : infoExpander.querySelector000("[tyt-main-info]");
         return mainInfo || null;
-      };
-      const asyncWrap = (asyncFn) => {
-        return () => {
-          Promise.resolve().then(asyncFn);
-        };
       };
       let pageType = null;
       let pageLang = "en";
@@ -887,14 +850,7 @@
       const svgChat = `<path d="M2 2h16v12H9l-5 4v-4H2z"/>`.trim();
       const svgEtc = `<path d="M2 8h4v4H2zm6 0h4v4H8zm6 0h4v4h-4z"/>`;
       const svgPlayList = `<path d="M0 3h12v2H0zm0 4h12v2H0zm0 4h8v2H0zm16 0V7h-2v4h-4v2h4v4h2v-4h4v-2z"/>`.trim();
-      const svgDiag1 = `<svg stroke="currentColor" fill="none"><path d="M8 2h2v2M7 5l3-3m-6 8H2V8m0 2l3-3"/></svg>`;
-      const svgDiag2 = `<svg stroke="currentColor" fill="none"><path d="M7 3v2h2M7 5l3-3M5 9V7H3m-1 3l3-3"/></svg>`;
-      const getGMT = () => {
-        let m = new Date("2023-01-01T00:00:00Z");
-        return m.getDate() === 1 ? `+${m.getHours()}` : `-${24 - m.getHours()}`;
-      };
       const svgElm = (w, h, vw, vh, p, m) => `<svg${m ? ` class=${m}` : ""} width="${w}" height="${h}" viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid meet">${p}</svg>`;
-      let hiddenTabsByUserCSS = 0;
       const _locks = {};
       const lockGet = new Proxy(
         _locks,
@@ -960,7 +916,6 @@
           const pluginItem = plugin[`${detected}`];
           if (pluginItem) {
             pluginItem.activate();
-          } else {
           }
         }
       });
@@ -1249,35 +1204,14 @@
       };
       if (options.autoHideBar)
         addAutoHideBar();
-      // YouTube keeps the scroll offset when the window changes height, which lands on another short
-      const keepShortOnResize = () => {
-        let kept = null;
-        let end = 0;
-        const release = () => kept = null;
-        const pin = () => {
-          const box = kept?.closest("#shorts-container");
-          if (!box || performance.now() > end) {
-            kept = null;
-            return;
-          }
-          const off = kept.getBoundingClientRect().top - box.getBoundingClientRect().top;
-          if (Math.abs(off) > 20)
-            box.scrollTop += off;
-          requestAnimationFrame(pin);
-        };
-        window.addEventListener("resize", () => {
-          if (!location.pathname.startsWith("/shorts/"))
-            return;
-          end = performance.now() + 800;
-          if (kept)
-            return;
-          kept = document.querySelector("ytd-shorts #shorts-player")?.closest("#shorts-inner-container > *");
-          pin();
-        }, true);
-        for (const type of ["wheel", "keydown", "pointerdown"])
-          window.addEventListener(type, release, { capture: true, passive: true });
-      };
-      keepShortOnResize();
+      // after a resize YouTube works out the current short from the old item height and goes to another one
+      window.addEventListener("scroll", (e) => {
+        if (e.target.id !== "shorts-container")
+          return;
+        const cnt = insp(document.querySelector("ytd-shorts"));
+        if (cnt && cnt.measuredContainerHeight !== e.target.clientHeight)
+          cnt.updateItemHeight?.();
+      }, true);
       // how long Shorts have played today, all tabs together; stands still while the video does or the tab is hidden
       const addShortsClock = () => {
         const box = document.createElement("div");
@@ -1750,10 +1684,8 @@
             const chatCnt = insp(chatElm);
             if (chatCnt && typeof chatCnt.urlChanged === "function" && secondaryWrapper.contains(chatElm)) {
               if (typeof chatCnt.urlChangedAsync12 === "function") {
-                DEBUG_5085 && void 0;
                 chatCnt.urlChanged();
               } else {
-                DEBUG_5085 && void 0;
                 setTimeout(() => chatCnt.urlChanged(), 136);
               }
             }
@@ -1846,104 +1778,6 @@
       let fixInitialTabStateK = 0;
       const { handleNavigateFactory } = (() => {
         let isLoadStartListened = false;
-        function findLcComment(lc) {
-          if (arguments.length === 1) {
-            let element = document.querySelector(`#tab-comments ytd-comments ytd-comment-renderer #header-author a[href*="lc=${lc}"]`);
-            if (element) {
-              let commentRendererElm = closestFromAnchor.call(element, "ytd-comment-renderer");
-              if (commentRendererElm && lc) {
-                return {
-                  lc,
-                  commentRendererElm
-                };
-              }
-            }
-          } else if (arguments.length === 0) {
-            let element = document.querySelector(`#tab-comments ytd-comments ytd-comment-renderer > #linked-comment-badge span:not(:empty)`);
-            if (element) {
-              let commentRendererElm = closestFromAnchor.call(element, "ytd-comment-renderer");
-              if (commentRendererElm) {
-                let header = _querySelector.call(commentRendererElm, "#header-author");
-                if (header) {
-                  let anchor = _querySelector.call(header, 'a[href*="lc="]');
-                  if (anchor) {
-                    let href = anchor.getAttribute("href") || "";
-                    let m = /[&?]lc=([\w_.-]+)/.exec(href);
-                    if (m) {
-                      lc = m[1];
-                    }
-                  }
-                }
-              }
-              if (commentRendererElm && lc) {
-                return {
-                  lc,
-                  commentRendererElm
-                };
-              }
-            }
-          }
-          return null;
-        }
-        function lcSwapFuncA(targetLcId, currentLcId) {
-          let done = 0;
-          try {
-            let r1 = findLcComment(currentLcId).commentRendererElm;
-            let r2 = findLcComment(targetLcId).commentRendererElm;
-            if (typeof insp(r1).data.linkedCommentBadge === "object" && typeof insp(r2).data.linkedCommentBadge === "undefined") {
-              let p = Object.assign({}, insp(r1).data.linkedCommentBadge);
-              if (((p || 0).metadataBadgeRenderer || 0).trackingParams) {
-                delete p.metadataBadgeRenderer.trackingParams;
-              }
-              const v1 = findContentsRenderer(r1);
-              const v2 = findContentsRenderer(r2);
-              if (v1.parent === v2.parent && (v2.parent.nodeName === "YTD-COMMENTS" || v2.parent.nodeName === "YTD-ITEM-SECTION-RENDERER")) {
-              } else {
-                return false;
-              }
-              if (v2.index >= 0) {
-                if (v2.parent.nodeName === "YTD-COMMENT-REPLIES-RENDERER") {
-                  if (lcSwapFuncB(targetLcId, currentLcId, p)) {
-                    done = 1;
-                  }
-                  done = 1;
-                } else {
-                  const v2pCnt = insp(v2.parent);
-                  const v2Conents = (v2pCnt.data || 0).contents || 0;
-                  if (!v2Conents)
-                    ;
-                  v2pCnt.data = Object.assign({}, v2pCnt.data, { contents: [].concat([v2Conents[v2.index]], v2Conents.slice(0, v2.index), v2Conents.slice(v2.index + 1)) });
-                  if (lcSwapFuncB(targetLcId, currentLcId, p)) {
-                    done = 1;
-                  }
-                }
-              }
-            }
-          } catch (e) {
-          }
-          return done === 1;
-        }
-        function lcSwapFuncB(targetLcId, currentLcId, _p) {
-          let done = 0;
-          try {
-            let r1 = findLcComment(currentLcId).commentRendererElm;
-            let r1cnt = insp(r1);
-            let r2 = findLcComment(targetLcId).commentRendererElm;
-            let r2cnt = insp(r2);
-            const r1d = r1cnt.data;
-            let p = Object.assign({}, _p);
-            r1d.linkedCommentBadge = null;
-            delete r1d.linkedCommentBadge;
-            let q = Object.assign({}, r1d);
-            q.linkedCommentBadge = null;
-            delete q.linkedCommentBadge;
-            r1cnt.data = Object.assign({}, q);
-            r2cnt.data = Object.assign({}, r2cnt.data, { linkedCommentBadge: p });
-            done = 1;
-          } catch (e) {
-          }
-          return done === 1;
-        }
         const loadStartFx = async (evt) => {
           let media = (evt || 0).target || 0;
           if (media.nodeName === "VIDEO" || media.nodeName === "AUDIO") {
@@ -1970,24 +1804,6 @@
         const getBrowsableEndPoint = (req) => {
           let valid = false;
           let endpoint = req ? req.command : null;
-          if (endpoint && (endpoint.commandMetadata || 0).webCommandMetadata && endpoint.watchEndpoint) {
-            let videoId = endpoint.watchEndpoint.videoId;
-            let url = endpoint.commandMetadata.webCommandMetadata.url;
-            if (typeof videoId === "string" && typeof url === "string" && url.indexOf("lc=") > 0) {
-              let m = /^\/watch\?v=([\w_-]+)&lc=([\w_.-]+)$/.exec(url);
-              if (m && m[1] === videoId) {
-                let targetLc = findLcComment(m[2]);
-                let currentLc = targetLc ? findLcComment() : null;
-                if (targetLc && currentLc) {
-                  let done = targetLc.lc === currentLc.lc ? 1 : lcSwapFuncA(targetLc.lc, currentLc.lc) ? 1 : 0;
-                  if (done === 1) {
-                    common.xReplaceState(history.state, url);
-                    return;
-                  }
-                }
-              }
-            }
-          }
           if (endpoint && (endpoint.commandMetadata || 0).webCommandMetadata && endpoint.browseEndpoint && isChannelId(endpoint.browseEndpoint.browseId)) {
             valid = true;
           } else if (endpoint && (endpoint.browseEndpoint || endpoint.searchEndpoint) && !endpoint.urlEndpoint && !endpoint.watchEndpoint) {
@@ -2021,7 +1837,6 @@
         };
         const conditionFulfillment = (req) => {
           const command = req ? req.command : null;
-          DEBUG_handleNavigateFactory && void 0;
           if (!command)
             return;
           if (command && (command.commandMetadata || 0).webCommandMetadata && command.watchEndpoint) {
@@ -2030,13 +1845,10 @@
           } else {
             return false;
           }
-          DEBUG_handleNavigateFactory && void 0;
           if (!shouldUseMiniPlayer())
             return false;
-          DEBUG_handleNavigateFactory && void 0;
           if (pageType !== "watch")
             return false;
-          DEBUG_handleNavigateFactory && void 0;
           return true;
         };
         let u38 = 0;
@@ -2093,9 +1905,7 @@
             let endpoint = null;
             if (conditionFulfillment(req)) {
               endpoint = getBrowsableEndPoint(req);
-              DEBUG_handleNavigateFactory && void 0;
             }
-            DEBUG_handleNavigateFactory && void 0;
             if (!endpoint || !shouldUseMiniPlayer())
               return handleNavigate.apply($this, $arguments);
             const ytdAppElm = document.querySelector("ytd-app");
@@ -2106,18 +1916,15 @@
             } catch (e) {
               object = null;
             }
-            DEBUG_handleNavigateFactory && void 0;
             if (typeof object !== "object")
               object = null;
             const once = { once: true };
             if (object !== null && !("playlistId" in object)) {
-              DEBUG_handleNavigateFactory && void 0;
               let wObject = mWeakRef(object);
               const N = 3;
               let count = 0;
               Object.defineProperty(kRef(wObject) || {}, "playlistId", {
                 get() {
-                  DEBUG_handleNavigateFactory && void 0;
                   count++;
                   if (count === N) {
                     delete this.playlistId;
@@ -2125,7 +1932,6 @@
                   return "*";
                 },
                 set(value) {
-                  DEBUG_handleNavigateFactory && void 0;
                   delete this.playlistId;
                   this.playlistId = value;
                 },
@@ -2211,20 +2017,6 @@
           return null;
         };
         return {
-          xReplaceState(s, u) {
-            try {
-              history.replaceState(s, "", u);
-            } catch (e) {
-            }
-            if (s.endpoint) {
-              try {
-                const ytdAppElm = document.querySelector("ytd-app");
-                const ytdAppCnt = insp(ytdAppElm);
-                ytdAppCnt.replaceState(s.endpoint, "", u);
-              } catch (e) {
-              }
-            }
-          },
           getMediaElement(i) {
             let s = _getMediaElement(i) || "";
             if (s)
@@ -2249,22 +2041,6 @@
         if (ytdFlexyElm && typeof ytdFlexyElm.videoId === "string")
           return ytdFlexyElm.videoId;
         return "";
-      };
-      const holdInlineExpanderAlwaysExpanded = (inlineExpanderCnt) => {
-        if (inlineExpanderCnt.alwaysShowExpandButton === true)
-          inlineExpanderCnt.alwaysShowExpandButton = false;
-        if (typeof (inlineExpanderCnt.collapseLabel || 0) === "string")
-          inlineExpanderCnt.collapseLabel = "";
-        if (typeof (inlineExpanderCnt.expandLabel || 0) === "string")
-          inlineExpanderCnt.expandLabel = "";
-        if (inlineExpanderCnt.showCollapseButton === true)
-          inlineExpanderCnt.showCollapseButton = false;
-        if (inlineExpanderCnt.showExpandButton === true)
-          inlineExpanderCnt.showExpandButton = false;
-        if (inlineExpanderCnt.expandButton instanceof HTMLElement_) {
-          inlineExpanderCnt.expandButton = null;
-          inlineExpanderCnt.expandButton.remove();
-        }
       };
       const fixInlineExpanderDisplay = (inlineExpanderCnt) => {
         try {
@@ -2368,59 +2144,6 @@
             cProto.handleNavigate.__ma355__ = 1;
           }
         },
-        "autoExpandInfoDesc": {
-          activated: false,
-          toUse: false,
-          mo: null,
-          promiseReady: new PromiseExternal(),
-          moFn(lockId) {
-            if (lockGet["autoExpandInfoDescAttrAsyncLock"] !== lockId)
-              return;
-            const mainInfo = getMainInfo();
-            if (!mainInfo)
-              return;
-            switch (((mainInfo || 0).nodeName || "").toLowerCase()) {
-              case "ytd-expander":
-                if (mainInfo.hasAttribute000("collapsed")) {
-                  let success = false;
-                  try {
-                    insp(mainInfo).handleMoreTap(new Event("tap"));
-                    success = true;
-                  } catch (e) {
-                  }
-                  if (success)
-                    mainInfo.setAttribute111("tyt-no-less-btn", "");
-                }
-                break;
-              case "ytd-expandable-video-description-body-renderer":
-                const inlineExpanderElm = mainInfo.querySelector("ytd-text-inline-expander");
-                const inlineExpanderCnt = insp(inlineExpanderElm);
-                if (inlineExpanderCnt && inlineExpanderCnt.isExpanded === false) {
-                  setExpand(inlineExpanderCnt, true);
-                }
-                break;
-            }
-          },
-          activate() {
-            if (this.activated)
-              return;
-            this.moFn = this.moFn.bind(this);
-            this.mo = new MutationObserver(() => {
-              Promise.resolve(lockSet["autoExpandInfoDescAttrAsyncLock"]).then(this.moFn).catch(console.warn);
-            });
-            this.activated = true;
-            this.promiseReady.resolve();
-          },
-          async onMainInfoSet(mainInfo) {
-            await this.promiseReady.then();
-            if (mainInfo.nodeName.toLowerCase() === "ytd-expander") {
-              this.mo.observe(mainInfo, { attributes: true, attributeFilter: ["collapsed", "attr-8ifv7"] });
-            } else {
-              this.mo.observe(mainInfo, { attributes: true, attributeFilter: ["attr-8ifv7"] });
-            }
-            mainInfo.incAttribute111("attr-8ifv7");
-          }
-        },
         "fullChannelNameOnHover": {
           activated: false,
           toUse: true,
@@ -2507,8 +2230,6 @@
           }
         }
       };
-      if (sessionStorage.__$tmp_UseAutoExpandInfoDesc$__)
-        plugin.autoExpandInfoDesc.toUse = true;
       const __attachedSymbol__ = Symbol();
       const makeInitAttached = (tag) => {
         const inPageRearrange_ = inPageRearrange;
@@ -2730,7 +2451,6 @@
         "ytd-watch-next-secondary-results-renderer::attached": (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -2743,7 +2463,6 @@
           }
         },
         "ytd-watch-next-secondary-results-renderer::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
           if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
             return;
           if (hostElement.isConnected !== false)
@@ -2800,7 +2519,6 @@
         "ytd-comments::attached": async (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -2821,7 +2539,6 @@
             return;
           if (hostElement.isConnected === false)
             return;
-          DEBUG_5085 && void 0;
           if (hostElement && !hostElement.closest("#right-tabs")) {
             document.querySelector("#tab-comments").assignChildren111(null, hostElement, null);
           }
@@ -2833,7 +2550,6 @@
           showDefaultTab();
         },
         "ytd-comments::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
           if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
             return;
           if (hostElement.isConnected !== false)
@@ -2877,7 +2593,6 @@
         "ytd-comments-header-renderer::attached": (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -2897,7 +2612,6 @@
           }
         },
         "ytd-comments-header-renderer::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
           if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
             return;
           if (hostElement.isConnected !== false)
@@ -3041,9 +2755,6 @@
             elements.infoExpander = hostElement;
             infoExpanderElementProvidedPromise.resolve();
             hostElement.setAttribute111("tyt-main-info", "");
-            if (plugin.autoExpandInfoDesc.toUse) {
-              plugin.autoExpandInfoDesc.onMainInfoSet(hostElement);
-            }
             const lockId = lockSet["rightTabReadyLock03"];
             await rightTabsProvidedPromise.then();
             if (lockGet["rightTabReadyLock03"] !== lockId)
@@ -3078,7 +2789,6 @@
             }
             Promise.resolve(lockSet["infoFixLock"]).then(infoFix).catch(console.warn);
           }
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -3101,8 +2811,6 @@
             fixInlineExpanderMethods(inlineExpanderCnt);
             elements.infoExpanderRendererBack = bodyRenderer;
             elements.infoExpanderRendererFront = bodyRendererNew;
-            bodyRenderer.setAttribute("tyt-info-renderer-back", "");
-            bodyRendererNew.setAttribute("tyt-info-renderer-front", "");
           }
         },
         "ytd-expandable-video-description-body-renderer::detached": async (hostElement) => {
@@ -3111,7 +2819,6 @@
           if (hostElement.isConnected !== false)
             return;
           if (hostElement.hasAttribute000("tyt-main-info")) {
-            DEBUG_5084 && void 0;
             elements.infoExpander = null;
             hostElement.removeAttribute000("tyt-main-info");
           }
@@ -3139,17 +2846,14 @@
             ioComment.unobserve(hostElement);
             hostElement.removeAttribute000("tyt-content-comment-entry");
           } else if (hostElement.hasAttribute000("tyt-main-info")) {
-            DEBUG_5084 && void 0;
             elements.infoExpander = null;
             hostElement.removeAttribute000("tyt-main-info");
           }
         },
         "ytd-live-chat-frame::defined": (cProto) => {
-          let lastDomAction = 0;
           if (!cProto.attached498 && typeof cProto.attached === "function") {
             cProto.attached498 = cProto.attached;
             cProto.attached = function() {
-              lastDomAction = Date.now();
               if (!inPageRearrange)
                 Promise.resolve(this.hostElement).then(eventMap["ytd-live-chat-frame::attached"]).catch(console.warn);
               return this.attached498();
@@ -3158,7 +2862,6 @@
           if (!cProto.detached498 && typeof cProto.detached === "function") {
             cProto.detached498 = cProto.detached;
             cProto.detached = function() {
-              lastDomAction = Date.now();
               if (!inPageRearrange)
                 Promise.resolve(this.hostElement).then(eventMap["ytd-live-chat-frame::detached"]).catch(console.warn);
               return this.detached498();
@@ -3214,7 +2917,6 @@
         "ytd-live-chat-frame::attached": async (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -3253,11 +2955,9 @@
               }
             }, 320);
             Promise.resolve(lockSet["layoutFixLock"]).then(layoutFix);
-          } else {
           }
         },
         "ytd-live-chat-frame::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
           if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
             return;
           if (hostElement.isConnected !== false)
@@ -3304,7 +3004,6 @@
         "ytd-engagement-panel-section-list-renderer::attached": (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -3321,7 +3020,6 @@
           }
         },
         "ytd-engagement-panel-section-list-renderer::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
           if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
             return;
           if (hostElement.isConnected !== false)
@@ -3343,20 +3041,11 @@
               return this.attached498();
             };
           }
-          if (!cProto.detached498 && typeof cProto.detached === "function") {
-            cProto.detached498 = cProto.detached;
-            cProto.detached = function() {
-              if (!inPageRearrange)
-                Promise.resolve(this.hostElement).then(eventMap["ytd-watch-metadata::detached"]).catch(console.warn);
-              return this.detached498();
-            };
-          }
           makeInitAttached("ytd-watch-metadata");
         },
         "ytd-watch-metadata::attached": (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -3365,13 +3054,6 @@
             return;
           if (plugin.fullChannelNameOnHover.activated)
             plugin.fullChannelNameOnHover.onNavigateFinish();
-        },
-        "ytd-watch-metadata::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
-          if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
-            return;
-          if (hostElement.isConnected !== false)
-            return;
         },
         "ytd-playlist-panel-renderer::defined": (cProto) => {
           if (!cProto.attached498 && typeof cProto.attached === "function") {
@@ -3382,20 +3064,11 @@
               return this.attached498();
             };
           }
-          if (!cProto.detached498 && typeof cProto.detached === "function") {
-            cProto.detached498 = cProto.detached;
-            cProto.detached = function() {
-              if (!inPageRearrange)
-                Promise.resolve(this.hostElement).then(eventMap["ytd-playlist-panel-renderer::detached"]).catch(console.warn);
-              return this.detached498();
-            };
-          }
           makeInitAttached("ytd-playlist-panel-renderer");
         },
         "ytd-playlist-panel-renderer::attached": (hostElement) => {
           if (invalidFlexyParent(hostElement))
             return;
-          DEBUG_5084 && void 0;
           if (hostElement instanceof Element)
             hostElement[__attachedSymbol__] = true;
           if (!(hostElement instanceof HTMLElement_) || !(hostElement.classList.length > 0) || hostElement.closest("noscript"))
@@ -3405,13 +3078,6 @@
           elements.playlist = hostElement;
           aoPlayList.observe(hostElement, { attributes: true, attributeFilter: ["hidden", "collapsed", "attr-1y6nu"] });
           hostElement.incAttribute111("attr-1y6nu");
-        },
-        "ytd-playlist-panel-renderer::detached": (hostElement) => {
-          DEBUG_5084 && void 0;
-          if (!(hostElement instanceof HTMLElement_) || hostElement.closest("noscript"))
-            return;
-          if (hostElement.isConnected !== false)
-            return;
         },
         "_yt_playerProvided": () => {
           mLoaded.flag |= 4;
@@ -3443,7 +3109,6 @@
           const infoExpander = elements.infoExpander;
           if (infoExpander && infoExpander.isConnected && !infoExpander.closest("#right-tabs #tab-info")) {
             document.querySelector("#tab-info").assignChildren111(null, infoExpander, null);
-          } else {
           }
           const commentsArea = elements.comments;
           if (commentsArea) {
@@ -3451,7 +3116,6 @@
             if (isConnected && !commentsArea.closest("#right-tabs #tab-comments")) {
               const tab = document.querySelector("#tab-comments");
               tab.assignChildren111(null, commentsArea, null);
-            } else {
             }
           }
         },
@@ -3471,8 +3135,6 @@
               navigateFinishedPromise.resolve();
               if (plugin.minibrowser.toUse)
                 plugin.minibrowser.activate();
-              if (plugin.autoExpandInfoDesc.toUse)
-                plugin.autoExpandInfoDesc.activate();
               if (plugin.fullChannelNameOnHover.toUse)
                 plugin.fullChannelNameOnHover.activate();
             }
@@ -3723,8 +3385,6 @@
             openTabForVideo();
           } else if (qTab) {
             openTabForVideo();
-          } else {
-            DEBUG_5085 && void 0;
           }
           fixInitialTabStateK++;
         },
@@ -3777,13 +3437,6 @@
           callback();
         }
       });
-      const _retrieveCE = async (nodeName) => {
-        try {
-          isCustomElementsProvided || await promiseForCustomYtElementsReady;
-          await customElements.whenDefined(nodeName);
-        } catch (e) {
-        }
-      };
       const retrieveCE = async (nodeName) => {
         try {
           isCustomElementsProvided || await promiseForCustomYtElementsReady;
@@ -3835,7 +3488,6 @@
       mLoaded.flag |= 1;
       document.documentElement.setAttribute111("sidetabs-loaded", mLoaded.makeString());
       promiseForCustomYtElementsReady.then(eventMap["ceHack"]).catch(console.warn);
-      executionFinished = 1;
     } catch (e) {
     }
   };
@@ -3849,30 +3501,6 @@
     },
     addStyle: function(style) {
       GM_addStyle(style);
-    },
-    waitForElementByInterval: function(selector, target = document.body, allowEmpty = true, delay = 10, maxDelay = 10 * 1e3) {
-      return new Promise((resolve, reject) => {
-        let totalDelay = 0;
-        let element = target.querySelector(selector);
-        let result = allowEmpty ? !!element : !!element && !!element.innerHTML;
-        if (result) {
-          resolve(element);
-        }
-        const elementInterval = setInterval(() => {
-          if (totalDelay >= maxDelay) {
-            clearInterval(elementInterval);
-            resolve(null);
-          }
-          element = target.querySelector(selector);
-          result = allowEmpty ? !!element : !!element && !!element.innerHTML;
-          if (result) {
-            clearInterval(elementInterval);
-            resolve(element);
-          } else {
-            totalDelay += delay;
-          }
-        }, delay);
-      });
     }
   };
 
@@ -3958,9 +3586,6 @@
       }
       middleBox(param) {
         this.content.innerHTML = "";
-        if (param.hasOwnProperty("direction")) {
-          this.content.setAttribute("data-extension-direction", param.direction);
-        }
         let title = "";
         if ({}.toString.call(param) === "[object String]") {
           title = param;
@@ -4026,11 +3651,6 @@
         this.content.appendChild(this.dialogContent);
         param.onContentReady(this);
       }
-      updateTitle(title) {
-        if (this.title) {
-          this.title.innerText = title;
-        }
-      }
       close() {
         document.body.removeChild(this.mask);
         document.querySelector("head").removeChild(this.dialogStyle);
@@ -4053,7 +3673,6 @@
   const LangueUtil = {
     language: {
       "en": {
-        direction: "ltr",
         content: {
           "function_setting_title": "Settings",
           "function_is_comment_table_open": "Show comments and info in tabs on the right",
@@ -4079,14 +3698,12 @@
         }
       },
       "ja": {
-        direction: "ltr",
         content: {
           "function_setting_title": "設定",
           "function_is_comment_table_open": "動画詳細ページのインターフェース最適化を有効にする。",
         }
       },
       "ko": {
-        direction: "ltr",
         content: {
           "function_setting_title": "설정",
           "function_is_comment_table_open": "댓글·정보를 오른쪽 탭으로 보기",
@@ -4112,49 +3729,42 @@
         }
       },
       "ru": {
-        direction: "ltr",
         content: {
           "function_setting_title": "Настройки",
           "function_is_comment_table_open": "Включить оптимизацию интерфейса страницы деталей видео.",
         }
       },
       "id": {
-        direction: "ltr",
         content: {
           "function_setting_title": "Pengaturan",
           "function_is_comment_table_open": "Aktifkan pengoptimalan antarmuka halaman detail video.",
         }
       },
       "fr": {
-        direction: "ltr",
         content: {
           "function_setting_title": "Paramètres",
           "function_is_comment_table_open": "Activer l’optimisation de l’interface de la page de détails de la vidéo.",
         }
       },
       "pt": {
-        direction: "ltr",
         content: {
           "function_setting_title": "Configurações",
           "function_is_comment_table_open": "Ativar otimização da interface da página de detalhes do vídeo.",
         }
       },
       "tr": {
-        direction: "ltr",
         content: {
           "function_setting_title": "Ayarlar",
           "function_is_comment_table_open": "Video detay sayfası arayüz optimizasyonunu etkinleştir.",
         }
       },
       "zh-CN": {
-        direction: "ltr",
         content: {
           "function_setting_title": "设置",
           "function_is_comment_table_open": "启用视频详情页面界面优化。",
         }
       },
       "zh-TW": {
-        direction: "ltr",
         content: {
           "function_setting_title": "設定",
           "function_is_comment_table_open": "啟用影片詳情頁面介面優化。",
@@ -4620,7 +4230,6 @@
         title: language.content.function_setting_title,
         content,
         styleSheet,
-        direction: language.direction,
         onContentReady: function($that) {
           const reset = $that.dialogContent.querySelector("#resetSize");
           $that.dialogContent.querySelector('.setting-name[for="resetSize"]').textContent = language.content.reset_size;
@@ -4678,36 +4287,14 @@
     shortsResetHour,
     defaultTab
   } = StorageUtil.getFunctionState();
-  const overwrite_default = false;
-  const passThroughFunc = function(string, sink) {
-    return string;
-  };
-  var TTPName = "passthrough";
-  var TTP_default, TTP = { createHTML: passThroughFunc, createScript: passThroughFunc, createScriptURL: passThroughFunc };
-  var needsTrustedHTML = false;
-  !window.TTP && (() => {
-    try {
-      if (typeof window.isSecureContext !== "undefined" && window.isSecureContext) {
-        if (window.trustedTypes && window.trustedTypes.createPolicy) {
-          needsTrustedHTML = true;
-          if (trustedTypes.defaultPolicy) {
-            if (overwrite_default) ; else {
-              TTP = window.trustedTypes.createPolicy(TTPName, TTP);
-            }
-            TTP_default = trustedTypes.defaultPolicy;
-          } else {
-            TTP_default = TTP = window.trustedTypes.createPolicy(
-              "default",
-              TTP
-            );
-          }
-        }
-      }
-    } catch (e) {
-    } finally {
-      window.TTP = TTP;
+  // the settings window sets innerHTML, which YouTube only allows with a default policy
+  try {
+    if (window.trustedTypes?.createPolicy && !window.trustedTypes.defaultPolicy) {
+      const same = (text) => text;
+      window.trustedTypes.createPolicy("default", { createHTML: same, createScript: same, createScriptURL: same });
     }
-  })();
+  } catch (e) {
+  }
   (async () => {
     if (!/youtube\.com/.test(window.location.host)) {
       return;
