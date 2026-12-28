@@ -5,7 +5,7 @@
 // @description       Shows chat, comments, info and related videos in tabs beside the video, with screenshot and loop buttons.
 // @description:ko    채팅·댓글·정보·추천 영상을 영상 오른쪽에 탭으로 보여주고 스크린샷, 반복 재생 버튼을 추가합니다.
 // @icon        data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Crect x='5' y='8' width='14' height='16' rx='2' fill='%23ff4533'/%3E%3Crect x='21' y='8' width='6' height='16' rx='2' fill='%23fff'/%3E%3C/svg%3E
-// @version     2.2.1
+// @version     2.3.0
 // @include     *://*.youtube.com/**
 // @exclude     /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude     /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -118,8 +118,8 @@
     html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) secondary-wrapper{padding-top:0}
     html[tyt-fill] ytd-watch-flexy[is-two-columns_][is-two-columns_]:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy{padding-left:0}
     /* the video sits in the middle of the window's height; 100cqw is its width. The top bar slides into the empty space above it */
-    html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy{container-type:inline-size}
-    html[tyt-fill] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #primary-inner.ytd-watch-flexy{--tyt-above:max(0px,(100vh - 100cqw*var(--ytd-watch-flexy-height-ratio,9)/var(--ytd-watch-flexy-width-ratio,16))/2 - var(--ytd-toolbar-height,56px));padding-top:var(--tyt-above);background:linear-gradient(#000 0 0) top/100% var(--tyt-above) no-repeat}
+    html[tyt-fill][tyt-center] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy{container-type:inline-size}
+    html[tyt-fill][tyt-center] ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #primary-inner.ytd-watch-flexy{--tyt-above:max(0px,(100vh - 100cqw*var(--ytd-watch-flexy-height-ratio,9)/var(--ytd-watch-flexy-width-ratio,16))/2 - var(--ytd-toolbar-height,56px));padding-top:var(--tyt-above);background:linear-gradient(#000 0 0) top/100% var(--tyt-above) no-repeat}
     /* nothing but black around the video: no dark grey page, no glow in the video's colours */
     html[dark] ytd-app[is-watch-page]{--tyt-c-bar:#000;background:#000!important}
     html[dark] ytd-app[is-watch-page] #background.ytd-masthead{background:#000!important}
@@ -172,6 +172,7 @@
         isOpenMiniPlayer: true,
         isAutoHideBar: true,
         isFillVideo: true,
+        isCenterVideo: true,
         isDockRight: true,
         isShortsClock: true,
         shortsResetHour: "6",
@@ -658,6 +659,8 @@
             flags.web_watch_theater_chat = false;
             flags.suppress_error_204_logging = true;
             flags.kevlar_watch_grid = false;
+            // off, YouTube goes to another short after a resize or when one is opened from the middle of a channel's list
+            flags.web_shorts_keep_active_short_on_resize = true;
             flags.enable_shadydom_free_scoped_node_methods = false;
             flags.enable_shadydom_free_scoped_query_methods = false;
             flags.enable_shadydom_free_scoped_readonly_properties_batch_one = false;
@@ -1128,8 +1131,11 @@
           start(e.clientX);
         });
         bar.addEventListener("pointermove", (e) => {
-          if (bar.hasPointerCapture(e.pointerId))
-            show(startWidth + startX - e.clientX);
+          if (!bar.hasPointerCapture(e.pointerId))
+            return;
+          const moved = startX - e.clientX;
+          // from folded any drag to the left opens, not only one past the 200 where show() folds
+          show(startWidth === 1 && moved > 3 ? Math.max(200, moved) : startWidth + moved);
         });
         bar.addEventListener("lostpointercapture", save);
         // a click on the folded bar opens the panel at its smallest; a drag ends in a click too, but further away
@@ -1204,14 +1210,14 @@
       };
       if (options.autoHideBar)
         addAutoHideBar();
-      // after a resize YouTube works out the current short from the old item height and goes to another one
-      window.addEventListener("scroll", (e) => {
-        if (e.target.id !== "shorts-container")
-          return;
-        const cnt = insp(document.querySelector("ytd-shorts"));
-        if (cnt && cnt.measuredContainerHeight !== e.target.clientHeight)
-          cnt.updateItemHeight?.();
-      }, true);
+      // YouTube can leave "put the current short back in place" waiting, which then undoes the first move to the next one
+      for (const type of ["wheel", "keydown", "pointerdown"]) {
+        window.addEventListener(type, () => {
+          const cnt = location.pathname.startsWith("/shorts/") && insp(document.querySelector("ytd-shorts"));
+          if (cnt)
+            cnt.shouldUpdateItemHeight = false;
+        }, { capture: true, passive: true });
+      }
       // how long Shorts have played today, all tabs together; stands still while the video does or the tab is hidden
       const addShortsClock = () => {
         const box = document.createElement("div");
@@ -3686,6 +3692,7 @@
           "btn_loop": "Loop",
           "function_is_auto_hide_bar": "Hide the top bar while watching (move the mouse to the top edge to show it)",
           "function_is_fill_video": "Fill the space around the video (normal mode)",
+          "function_is_center_video": "When filled, keep the video in the middle of the window's height",
           "function_is_dock_right": "Attach the panel to the right edge",
           "function_is_shorts_clock": "Show how long you have watched Shorts today",
           "function_shorts_reset_hour": "Start today's Shorts time again from 0 at",
@@ -3717,6 +3724,7 @@
           "btn_loop": "반복 재생",
           "function_is_auto_hide_bar": "영상 볼 때 상단 바 숨기기 (마우스를 맨 위로 올리면 나타남)",
           "function_is_fill_video": "일반 모드에서 영상을 여백 없이 꽉 채우기",
+          "function_is_center_video": "꽉 채운 영상을 화면 높이의 가운데에 두기",
           "function_is_dock_right": "댓글창을 오른쪽 끝에 딱 붙이기",
           "function_is_shorts_clock": "오늘 쇼츠 본 시간 보기",
           "function_shorts_reset_hour": "오늘 쇼츠 본 시간을 0으로 되돌릴 시각",
@@ -4217,6 +4225,7 @@
         isOpenMiniPlayer: "function_is_mini_player_open",
         isAutoHideBar: "function_is_auto_hide_bar",
         isFillVideo: "function_is_fill_video",
+        isCenterVideo: "function_is_center_video",
         isDockRight: "function_is_dock_right",
         isShortsClock: "function_is_shorts_clock",
         shortsResetHour: "function_shorts_reset_hour"
@@ -4282,6 +4291,7 @@
     isOpenMiniPlayer,
     isAutoHideBar,
     isFillVideo,
+    isCenterVideo,
     isDockRight,
     isShortsClock,
     shortsResetHour,
@@ -4314,6 +4324,7 @@
     const sourceURL = "debug://youtube-side-tabs/execution.js";
     const textContent = `(${executionScript})("${communicationKey}", ${JSON.stringify({ miniPlayer: isOpenMiniPlayer, autoHideBar: isAutoHideBar, defaultTab, chatLabel: LangueUtil.getLanguage().content.btn_chat, etcLabel: LangueUtil.getLanguage().content.tab_etc, commentsLabel: LangueUtil.getLanguage().content.tab_comments, shortsLabel: isShortsClock && LangueUtil.getLanguage().content.shorts_time, shortsResetHour })});${"\n\n"}//# sourceURL=${sourceURL}${"\n"}`;
     document.documentElement.toggleAttribute("tyt-fill", isFillVideo);
+    document.documentElement.toggleAttribute("tyt-center", isCenterVideo);
     document.documentElement.toggleAttribute("tyt-dock", isDockRight);
     GM_addElement(document.head || document.documentElement, "script", { textContent });
     let style = document.createElement("style");
