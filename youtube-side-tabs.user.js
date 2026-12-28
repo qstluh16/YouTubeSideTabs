@@ -5,7 +5,7 @@
 // @description       Shows chat, comments, info and related videos in tabs beside the video, with screenshot and loop buttons.
 // @description:ko    채팅·댓글·정보·추천 영상을 영상 오른쪽에 탭으로 보여주고 스크린샷, 반복 재생 버튼을 추가합니다.
 // @icon        data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222'/%3E%3Crect x='5' y='8' width='14' height='16' rx='2' fill='%23ff4533'/%3E%3Crect x='21' y='8' width='6' height='16' rx='2' fill='%23fff'/%3E%3C/svg%3E
-// @version     2.3.0
+// @version     2.3.1
 // @include     *://*.youtube.com/**
 // @exclude     /^https?://\w+\.youtube\.com\/live_chat.*$/
 // @exclude     /^https?://\S+\.(txt|png|jpg|jpeg|gif|xml|svg|manifest|log|ini)[^\/]*$/
@@ -104,12 +104,11 @@
     /* keeps a width while folded, so chat and comments stay loaded and laid out */
     html[tyt-side=folded] ytd-watch-flexy[is-two-columns_]:not([fullscreen]) secondary-wrapper{left:auto;width:380px;visibility:hidden;opacity:0;pointer-events:none}
     html[tyt-mini] ytd-watch-flexy[theater][is-two-columns_]:not([fullscreen]) #player-full-bleed-container.ytd-watch-flexy{position:fixed;left:var(--tyt-mini-x);top:var(--tyt-mini-y);width:var(--tyt-mini-w);height:var(--tyt-mini-h);min-height:0;max-height:none;z-index:3;border-radius:12px;overflow:hidden}
-    @property --tyt-bar-h{syntax:"<length>";inherits:true;initial-value:56px}
-    html[tyt-autohide] ytd-app[is-watch-page]{--tyt-bar-h:0px;transition:--tyt-bar-h .12s ease-out;--ytd-toolbar-height:var(--tyt-bar-h);--ytd-masthead-height:var(--tyt-bar-h)!important;--ytd-masthead-height-accounting-for-hidden:var(--tyt-bar-h)!important}
-    html[tyt-autohide][tyt-bar] ytd-app[is-watch-page],html[tyt-autohide] ytd-app[is-watch-page]:has(#masthead-container :focus-visible){--tyt-bar-h:56px}
+    html[tyt-autohide] ytd-app[is-watch-page]{--tyt-bar-h:0px;--ytd-toolbar-height:var(--tyt-bar-h);--ytd-masthead-height:var(--tyt-bar-h)!important;--ytd-masthead-height-accounting-for-hidden:var(--tyt-bar-h)!important}
+    html[tyt-autohide]:is([tyt-bar],[tyt-bar-focus]) ytd-app[is-watch-page]{--tyt-bar-h:56px}
     html[tyt-autohide] ytd-app[is-watch-page] ytd-watch-flexy:not([fullscreen]){--ytd-watch-flexy-masthead-height:var(--tyt-bar-h)!important}
     html[tyt-autohide] ytd-app[is-watch-page] #masthead-container.ytd-app{--ytd-toolbar-height:56px;transition:transform .12s ease-out;background:var(--tyt-c-bar)}
-    html[tyt-autohide]:not([tyt-bar]) ytd-app[is-watch-page] #masthead-container.ytd-app:not(:has(:focus-visible)){transform:translateY(-100%)!important}
+    html[tyt-autohide]:not([tyt-bar],[tyt-bar-focus]) ytd-app[is-watch-page] #masthead-container.ytd-app{transform:translateY(-100%)!important}
     ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]){--ytd-watch-flexy-max-player-width:calc((100vh - var(--ytd-toolbar-height,56px) - var(--tyt-top))*(var(--ytd-watch-flexy-width-ratio)/var(--ytd-watch-flexy-height-ratio)))!important}
     ytd-watch-flexy[is-two-columns_]:not([theater]):not([fullscreen]) #columns.ytd-watch-flexy{max-width:none}
     ytd-watch-flexy[is-two-columns_][is-two-columns_]:not([theater]):not([fullscreen]) #primary.ytd-watch-flexy{flex:0 1 var(--ytd-watch-flexy-max-player-width);max-width:none!important;margin-left:0;padding:var(--tyt-top) 16px 0 24px}
@@ -1164,22 +1163,31 @@
         root.setAttribute("tyt-autohide", "");
         const BAR = 56;
         let timer = 0;
+        const setBar = (name, on) => {
+          if (root.hasAttribute(name) === on)
+            return;
+          root.toggleAttribute(name, on);
+          // the page moves with the bar, in one step: sliding it would work out the whole page again for every frame
+          // the player only measures itself again on a window resize
+          if (location.pathname === "/watch")
+            requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+        };
         const hide = () => {
           clearTimeout(timer);
           timer = 0;
-          root.removeAttribute("tyt-bar");
+          setBar("tyt-bar", false);
         };
         const onMouse = (e) => {
           if (root.hasAttribute("tyt-bar")) {
             // its menus open outside the bar
             if (e.clientY > BAR && !e.target.closest?.("#masthead-container, ytd-popup-container, tp-yt-app-drawer"))
               hide();
-          } else if (e.buttons || document.fullscreenElement || e.clientY > (e.target.closest?.("secondary-wrapper") ? 6 : BAR)) {
-            // the tabs reach into this zone too, and must stay clickable
+          } else if (e.buttons || document.fullscreenElement || e.clientY > (e.target.closest?.("secondary-wrapper, #tyt-side-resizer") ? 6 : BAR)) {
+            // the tabs and their edge reach into this zone too, and must stay clickable
             hide();
           } else if (!timer) {
             // just long enough to ignore a mouse shooting through to the browser tabs
-            timer = setTimeout(() => root.setAttribute("tyt-bar", ""), 30);
+            timer = setTimeout(() => setBar("tyt-bar", true), 30);
           }
         };
         document.addEventListener("mousemove", onMouse, { passive: true });
@@ -1187,21 +1195,10 @@
         document.addEventListener("mouseover", onMouse, { passive: true });
         root.addEventListener("mouseleave", hide);
         document.addEventListener("fullscreenchange", hide);
-        // the page slides along with the bar; the player only measures itself again on a window resize
-        let sliding = false;
-        document.addEventListener("transitionrun", (e) => {
-          if (e.propertyName !== "--tyt-bar-h" || sliding)
-            return;
-          sliding = true;
-          const end = performance.now() + 300;
-          const step = () => {
-            window.dispatchEvent(new Event("resize"));
-            sliding = performance.now() < end;
-            if (sliding)
-              requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
+        // stays open for the keyboard; :has(:focus-visible) in the css searches the whole page on every change
+        const onFocus = (e) => setBar("tyt-bar-focus", e.type === "focusin" && e.target.matches("#masthead-container :focus-visible"));
+        document.addEventListener("focusin", onFocus);
+        document.addEventListener("focusout", onFocus);
         // a cursor left in the search box would keep the bar open on the next video
         document.addEventListener("yt-navigate-finish", () => {
           if (document.activeElement?.closest("#masthead-container"))
